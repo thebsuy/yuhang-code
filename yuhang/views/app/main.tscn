@@ -1,0 +1,245 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://views/app/main.gd" id="1_main"]
+[ext_resource type="Theme" path="res://assets/art/ui/yuhang_hud_theme.tres" id="2_hud"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/sector_background.png" id="3_sector"]
+[ext_resource type="Texture2D" path="res://assets/art/ships/cargo_hauler.png" id="4_freighter"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/edge_on_galaxy.png" id="5_galaxy"]
+
+[node name="App" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_hud")
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.024, 0.042, 0.06, 1)
+
+[node name="SectorBackdrop" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_sector")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackdropShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.019, 0.035, 0.049, 0.25)
+
+[node name="Inset" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 46
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 46
+theme_override_constants/margin_bottom = 44
+
+[node name="Layout" type="VBoxContainer" parent="Inset"]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="Title" type="Label" parent="Inset/Layout"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "余航"
+
+[node name="HeaderRule" type="ColorRect" parent="Inset/Layout"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.25, 0.48, 0.51, 0.8)
+
+[node name="Main" type="HBoxContainer" parent="Inset/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="ShipBay" type="PanelContainer" parent="Inset/Layout/Main"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PreviewPanel"
+
+[node name="ShipContent" type="VBoxContainer" parent="Inset/Layout/Main/ShipBay"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShipCaption" type="Label" parent="Inset/Layout/Main/ShipBay/ShipContent"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "运输舰预览"
+
+[node name="PreviewStage" type="Control" parent="Inset/Layout/Main/ShipBay/ShipContent"]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="GalaxyBackdrop" type="TextureRect" parent="Inset/Layout/Main/ShipBay/ShipContent/PreviewStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_galaxy")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FreighterPreview" type="TextureRect" parent="Inset/Layout/Main/ShipBay/ShipContent/PreviewStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.13
+anchor_top = 0.48
+anchor_right = 0.87
+anchor_bottom = 0.98
+mouse_filter = 2
+texture = ExtResource("4_freighter")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoColumn" type="CenterContainer" parent="Inset/Layout/Main"]
+layout_mode = 2
+
+[node name="InfoPanel" type="PanelContainer" parent="Inset/Layout/Main/InfoColumn"]
+custom_minimum_size = Vector2(306, 0)
+layout_mode = 2
+
+[node name="Info" type="VBoxContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="InfoHeading" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "内容检查"
+
+[node name="Status" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatusLabel"
+
+[node name="Metrics" type="GridContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Items" type="PanelContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MetricPanel"
+
+[node name="Metric" type="VBoxContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Items"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Items/Metric"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "物品"
+
+[node name="ItemCount" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Items/Metric"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MetricLabel"
+
+[node name="Modules" type="PanelContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MetricPanel"
+
+[node name="Metric" type="VBoxContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Modules"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Modules/Metric"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "舰船模块"
+
+[node name="ModuleCount" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Modules/Metric"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MetricLabel"
+
+[node name="Locations" type="PanelContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MetricPanel"
+
+[node name="Metric" type="VBoxContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Locations"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Locations/Metric"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "地点"
+
+[node name="LocationCount" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Locations/Metric"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MetricLabel"
+
+[node name="Routes" type="PanelContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MetricPanel"
+
+[node name="Metric" type="VBoxContainer" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Routes"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Routes/Metric"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "航线"
+
+[node name="RouteCount" type="Label" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info/Metrics/Routes/Metric"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MetricLabel"
+
+[node name="Details" type="RichTextLabel" parent="Inset/Layout/Main/InfoColumn/InfoPanel/Info"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 156)
+layout_mode = 2
+
+[node name="BackToMenu" type="Button" parent="Inset/Layout"]
+custom_minimum_size = Vector2(132, 36)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "返回主菜单"
+
+[connection signal="pressed" from="Inset/Layout/BackToMenu" to="." method="_on_back_to_menu_pressed"]

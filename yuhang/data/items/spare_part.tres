@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/item_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+content_id = &"item.spare_part"
+name_key = &"item.spare_part.name"
+category = &"spare_parts"
+base_price_credits = 20
+mass_kg = 0.5
+stack_limit = 50

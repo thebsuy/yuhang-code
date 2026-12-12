@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "item.spare_part.name"
+msgstr "通用备件"
+
+msgid "module.engine_mk1.name"
+msgstr "基础推进器"
+
+msgid "location.frontier_port.name"
+msgstr "边境维修站"
+
+msgid "location.mining_site.name"
+msgstr "矿业行星"
+
+msgid "route.port_to_mine.name"
+msgstr "边境采矿航线"
