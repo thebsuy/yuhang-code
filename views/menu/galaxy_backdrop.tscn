@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://assets/art/ui/galaxy_flow.gdshader" id="1_flow"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/overhead_menu_galaxy.png" id="2_galaxy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_galaxy_flow"]
+resource_local_to_scene = true
+shader = ExtResource("1_flow")
+shader_parameter/motion_enabled = true
+
+[node name="GalaxyBackdrop" type="TextureRect"]
+material = SubResource("ShaderMaterial_galaxy_flow")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_galaxy")
+expand_mode = 1
+stretch_mode = 6

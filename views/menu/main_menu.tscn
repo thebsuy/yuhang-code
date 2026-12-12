@@ -1,0 +1,133 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://views/menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://assets/art/ui/yuhang_hud_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://views/menu/galaxy_backdrop.tscn" id="3_backdrop"]
+[ext_resource type="PackedScene" path="res://views/menu/ship_flybys.tscn" id="4_flybys"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="GalaxyBackdrop" parent="." instance=ExtResource("3_backdrop")]
+layout_mode = 1
+
+[node name="ShipFlybys" parent="." instance=ExtResource("4_flybys")]
+layout_mode = 1
+
+[node name="Menu" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Stack" type="VBoxContainer" parent="Menu"]
+custom_minimum_size = Vector2(232, 0)
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="GameTitle" type="Label" parent="Menu/Stack"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 48
+text = "余航"
+horizontal_alignment = 1
+
+[node name="TitleRule" type="ColorRect" parent="Menu/Stack"]
+custom_minimum_size = Vector2(42, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.35, 0.72, 0.74, 0.9)
+
+[node name="Actions" type="VBoxContainer" parent="Menu/Stack"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Tutorial" type="Button" parent="Menu/Stack/Actions"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "游戏教程"
+
+[node name="NewVoyage" type="Button" parent="Menu/Stack/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "新航行"
+
+[node name="LoadGame" type="Button" parent="Menu/Stack/Actions"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "载入游戏"
+
+[node name="Settings" type="Button" parent="Menu/Stack/Actions"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "游戏设置"
+
+[node name="Mods" type="Button" parent="Menu/Stack/Actions"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "mod设置"
+
+[node name="Quit" type="Button" parent="Menu/Stack/Actions"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "退出游戏"
+
+[node name="Overlay" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay"]
+custom_minimum_size = Vector2(336, 0)
+layout_mode = 2
+
+[node name="Options" type="VBoxContainer" parent="Overlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OverlayTitle" type="Label" parent="Overlay/Panel/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+
+[node name="OverlayDetail" type="Label" parent="Overlay/Panel/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="BackgroundMotion" type="CheckButton" parent="Overlay/Panel/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "星尘和飞船动效"
+
+[node name="CloseOverlay" type="Button" parent="Overlay/Panel/Options"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "返回"
+
+[connection signal="pressed" from="Menu/Stack/Actions/Tutorial" to="." method="_show_notice" binds=["游戏教程", "教程将在新手航段开放。"]]
+[connection signal="pressed" from="Menu/Stack/Actions/NewVoyage" to="." method="_on_new_voyage_pressed"]
+[connection signal="pressed" from="Menu/Stack/Actions/LoadGame" to="." method="_show_notice" binds=["载入游戏", "存档系统尚未接入当前原型。"]]
+[connection signal="pressed" from="Menu/Stack/Actions/Settings" to="." method="_show_settings"]
+[connection signal="pressed" from="Menu/Stack/Actions/Mods" to="." method="_show_notice" binds=["mod设置", "当前原型尚未接入 MOD 加载。"]]
+[connection signal="pressed" from="Menu/Stack/Actions/Quit" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="Overlay/Panel/Options/BackgroundMotion" to="." method="_on_background_motion_toggled"]
+[connection signal="pressed" from="Overlay/Panel/Options/CloseOverlay" to="." method="_close_overlay"]

@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://views/menu/ship_flybys.gd" id="1_flybys"]
+
+[node name="ShipFlybys" type="Control"]
+clip_contents = true
+anchor_left = 0.68
+anchor_top = 0.51
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_flybys")
+
+[node name="Ship" type="Sprite2D" parent="."]
+visible = false
+
+[node name="NextPass" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="NextPass" to="." method="_on_next_pass_timeout"]
