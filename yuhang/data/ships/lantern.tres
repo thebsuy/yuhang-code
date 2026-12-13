@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="ShipDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/ship_definition.gd" id="1_ship"]
+[ext_resource type="Script" path="res://data/definitions/deck_installation.gd" id="2_socket"]
+
+[sub_resource type="Resource" id="Mount_engine"]
+script = ExtResource("2_socket")
+module_id = &"module.engine_mk1"
+origin = Vector2i(0, 1)
+station = Vector2i(2, 2)
+initial_condition = 0.62
+
+[sub_resource type="Resource" id="Mount_cargo"]
+script = ExtResource("2_socket")
+module_id = &"module.cargo_bay"
+origin = Vector2i(5, 0)
+station = Vector2i(7, 2)
+
+[sub_resource type="Resource" id="Mount_bunk"]
+script = ExtResource("2_socket")
+module_id = &"module.crew_bunk"
+origin = Vector2i(12, 0)
+station = Vector2i(13, 2)
+
+[sub_resource type="Resource" id="Mount_power"]
+script = ExtResource("2_socket")
+module_id = &"module.power_bus"
+origin = Vector2i(0, 9)
+station = Vector2i(1, 8)
+
+[sub_resource type="Resource" id="Mount_loading"]
+script = ExtResource("2_socket")
+module_id = &"module.loading_bay"
+origin = Vector2i(6, 10)
+station = Vector2i(7, 9)
+
+[sub_resource type="Resource" id="Mount_medical"]
+script = ExtResource("2_socket")
+module_id = &"module.med_cot"
+origin = Vector2i(12, 10)
+station = Vector2i(13, 9)
+
+[sub_resource type="Resource" id="Mount_helm"]
+script = ExtResource("2_socket")
+module_id = &"module.helm"
+origin = Vector2i(20, 4)
+station = Vector2i(19, 5)
+
+[resource]
+script = ExtResource("1_ship")
+content_id = &"ship.lantern"
+name_key = &"ship.lantern.name"
+deck = PackedStringArray("     .....#.....      ", "....#.....#.....#..   ", "....#.....#.....#.... ", "....#.....#.....#.....", "#++####++###++###.....", "=================.....", "=================.....", "#++####++###++###.....", "....#.....#.....#.....", "....#.....#.....#.... ", "....#.....#.....#..   ", "     .....#.....      ")
+installations = Array[ExtResource("2_socket")]([SubResource("Mount_engine"), SubResource("Mount_cargo"), SubResource("Mount_bunk"), SubResource("Mount_power"), SubResource("Mount_loading"), SubResource("Mount_medical"), SubResource("Mount_helm")])
+crew_ids = Array[StringName]([&"crew.pilot", &"crew.engineer", &"crew.medic", &"crew.security"])
+berths = Array[Vector2i]([Vector2i(19, 5), Vector2i(9, 5), Vector2i(14, 8), Vector2i(6, 2)])
+pilot_index = 0
+start_route_id = &"route.port_to_mine"
+supply_id = &"item.spare_part"
+tank_units = 100.0
+fuel_per_au = 76.0
+cruise_au_per_second = 0.019
+acceleration = 0.007
+turn_radians_per_second = 1.5

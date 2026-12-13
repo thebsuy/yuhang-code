@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/module_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+content_id = &"module.loading_bay"
+name_key = &"module.loading_bay.name"
+mass_kg = 120.0
+max_durability = 100
+power_draw_kw = 2.0
+function_id = &"loading"
+footprint = Vector2i(2, 2)

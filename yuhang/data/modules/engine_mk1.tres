@@ -9,3 +9,5 @@ name_key = &"module.engine_mk1.name"
 mass_kg = 180.0
 max_durability = 100
 power_draw_kw = 24.0
+function_id = &"engine"
+footprint = Vector2i(2, 2)

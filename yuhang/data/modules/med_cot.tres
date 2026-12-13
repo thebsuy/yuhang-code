@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/module_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+content_id = &"module.med_cot"
+name_key = &"module.med_cot.name"
+mass_kg = 140.0
+max_durability = 100
+power_draw_kw = 5.0
+function_id = &"medical"
+footprint = Vector2i(3, 2)

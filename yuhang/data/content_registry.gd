@@ -6,6 +6,8 @@ const CATEGORY_DIRECTORIES: Dictionary[StringName, String] = {
 	&"module": "res://data/modules",
 	&"location": "res://data/locations",
 	&"route": "res://data/routes",
+	&"crew": "res://data/crew",
+	&"ship": "res://data/ships",
 }
 const ID_PATTERN := "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*\\z"
 
@@ -63,6 +65,14 @@ func count(category: StringName) -> int:
 	return _counts.get(category, 0)
 
 
+func locations() -> Array[LocationDefinition]:
+	var result: Array[LocationDefinition] = []
+	for definition in _definitions_by_id.values():
+		if definition is LocationDefinition:
+			result.append(definition)
+	return result
+
+
 func _list_definition_paths(directory: String) -> PackedStringArray:
 	var paths := PackedStringArray()
 	for entry in ResourceLoader.list_directory(directory):
@@ -83,6 +93,10 @@ func _matches_category(definition: ContentDefinition, category: StringName) -> b
 			return definition is LocationDefinition
 		&"route":
 			return definition is RouteDefinition
+		&"crew":
+			return definition is CrewDefinition
+		&"ship":
+			return definition is ShipDefinition
 	return false
 
 
@@ -101,12 +115,16 @@ func _validate_definition(
 			return "基价与质量需为有限非负数，堆叠上限至少为 1。"
 	elif definition is ModuleDefinition:
 		var module := definition as ModuleDefinition
+		if module.function_id.is_empty() or module.footprint.x < 1 or module.footprint.y < 1:
+			return "模块缺少功能或占地尺寸无效。"
 		if module.max_durability < 1 or not is_finite(module.mass_kg) or module.mass_kg < 0.0:
 			return "最大耐久至少为 1，质量需为有限非负数。"
 		if not is_finite(module.power_draw_kw) or module.power_draw_kw < 0.0:
 			return "功耗需为有限非负数。"
 	elif definition is LocationDefinition:
 		var location := definition as LocationDefinition
+		if not location.position_au.is_finite():
+			return "星区坐标必须为有限数值。"
 		if location.location_type.is_empty():
 			return "location_type 不能为空。"
 	elif definition is RouteDefinition:
@@ -117,4 +135,14 @@ func _validate_definition(
 			return "起点 '%s' 没有对应的地点定义。" % route.from_location_id
 		if not definitions.get(route.to_location_id) is LocationDefinition:
 			return "终点 '%s' 没有对应的地点定义。" % route.to_location_id
+		var start := definitions[route.from_location_id] as LocationDefinition
+		var end := definitions[route.to_location_id] as LocationDefinition
+		if not is_equal_approx(start.position_au.distance_to(end.position_au), route.distance_au):
+			return "直线航程与两端的星区坐标不符。"
+	elif definition is CrewDefinition:
+		var member := definition as CrewDefinition
+		if member.role.is_empty() or not is_finite(member.walk_speed) or member.walk_speed <= 0.0:
+			return "船员需要岗位和正数移动速度。"
+	elif definition is ShipDefinition:
+		return (definition as ShipDefinition).validate_layout(definitions)
 	return ""

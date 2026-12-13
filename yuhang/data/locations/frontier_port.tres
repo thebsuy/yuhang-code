@@ -7,3 +7,4 @@ script = ExtResource("1_definition")
 content_id = &"location.frontier_port"
 name_key = &"location.frontier_port.name"
 location_type = &"station"
+position_au = Vector2(0.102, 0.187)

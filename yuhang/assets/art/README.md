@@ -41,6 +41,22 @@
 
 先制作一个朝下的分层底模、两件上衣、一张左臂绷带和一个缺臂时的短袖口变体，配待机与走路动作。依次验证走路时换衣、包扎后仍可走路、缺臂后袖管与工具正确隐藏。第一轮通过后再补转身、走路持物、跛行和倒地。补方向时用同一处左臂伤势验证正面、背面和两个侧向的显示，确认转身后仍对应同一条手臂。
 
+## 2026-12-13 美术交接
+
+新增 [船员部件](crew/crew_parts.svg) 为手绘矢量分层图集，配合 [CrewRig](../../views/deck/crew_rig.gd) 和 [CrewMotion](../../views/deck/crew_motion.gd) 使用。原整身站姿仍作参考。新增两张透明 PNG 由内置 ImageGen 生成，已用 AtlasTexture 划分，尚待接入实际视图。外部参考素材未采用。
+
+### [interior/station_sheet.png](interior/station_sheet.png)
+
+```text
+Use case: stylized-concept. Asset type: square transparent PNG atlas of 4 distinct physical interior furnishings for the original game Yuhang, each asset isolated in its own quadrant of a strict 2x2 invisible grid. Four independent sprites, crisp orthographic directly overhead view, facing straight up, no perspective. Center each in its own quadrant, max 80% of the cell width/height, generous transparent margins and gutters. Top left: one chunky horizontal shallow U-shaped spaceship navigation desk, a curved row of bright cyan radar displays, small bronze switches, deep navy case with ivory corner plates, open to the bottom for a standing operator, no chair. Top right: one square compact ship engine core viewed from above, dark mechanical concentric armored rings and copper cooling pipes around a circular warm amber glowing center, turbine blades with worn bevels. Bottom left: one white medical treatment bed oriented horizontally, pale teal padded stretcher, aqua medical cross and folded restraint straps, medical monitor attached on upper edge. Bottom right: one horizontal cozy built-in crew sleeping bunk with off-white pillow on left, rust-orange folded blanket across right side and dark steel side panels. Functional industrial deep space salvage aesthetic, illustrated crisp cel-painted silhouettes with thick dark outlines, broad values, worn armor plating, subtle scuffs. Legible at 60 pixels. Only these four props. No surrounding floor or walls, no perspective, no shadows outside the object, no people, no labels, text, grid, borders or background, clean true transparent alpha outside each device.
+```
+
+### [sector/sites.png](sector/sites.png)
+
+```text
+Use case: stylized-concept. Production game art for Yuhang, an original atmospheric Chinese interstellar flight sim. Create a single square transparent RGBA sprite atlas. Exactly FOUR independent objects spaced in a strict invisible 2x2 grid, each centered in its quadrant, each filling 78 percent of its own cell with wide, perfectly clear alpha gutters. No environment. Top left: isolated magnificent deep-space civilian shipyard seen perfectly from above, a circular orbital dock with an irregular broken outer docking ring of chunky aged ivory armor panels around a detailed dark gray mechanical center, short radial arms, yellow safety stripes and pinprick teal runway lights. Top right: a spectacular weathered ochre and rust-orange mining planet, fully round no rings, eroded ridges and subtle surface strata, clouds of dust, luminous thin amber atmospheric edge against deep midnight shadow on lower right. Bottom left: lovely round cold blue ocean planet streaked with pale aqua islands and a luminous blue atmospheric rim and fine swirling white cloud systems, night side at lower right. Bottom right: a single remote relay outpost, angular compact weathered off-white and gunmetal truss habitat with two large battered copper solar wings stretching left and right, black industrial cooling fins, comms dish and tiny warm windows, top down. For all four objects, directional sunlight from upper left with rich deep occlusion, atmospheric and richly detailed realistic hand painted hard sci-fi concept art. Sharp strong silhouettes with broad contrast readable at 80 screen pixels, sophisticated grounded look, subtle hard-worn industrial details. Each silhouette complete including the dark side of each planet. Separate each subject with a generous fully transparent margin. True transparent background. No grid lines, no checkering, no environment, glow beyond silhouettes, distant stars, no text, no letters or numbers, no icons, no labels, no perspective on the two structures.
+```
+
 ## 图像生成记录
 
 PNG 使用内置 ImageGen 生成。以下为各图片的生成提示词，供后续补做同系列素材时参考。
