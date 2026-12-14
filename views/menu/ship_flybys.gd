@@ -16,6 +16,12 @@ var _ship_width_ratio := 0.28
 
 @onready var _timer: Timer = $NextPass
 @onready var _ship: Sprite2D = $Ship
+@onready var _exhaust: EngineExhaust = $Ship/Exhaust
+
+
+func _process(delta: float) -> void:
+	if _motion_enabled and _ship.visible:
+		_exhaust.drive(delta, 0.78, 0.0, 0.0)
 
 
 func set_motion_enabled(enabled: bool) -> void:

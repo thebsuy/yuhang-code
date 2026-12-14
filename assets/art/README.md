@@ -1,15 +1,36 @@
 # 《余航》基础美术资源
 
+## 绘图工具顺序
+
+1. 新绘、改图、概念探索和动效素材都先实际调用 Inkscape。可编写可编辑的 SVG，再用 Inkscape 渲染样稿，按目标尺寸检查构图、风格、透明度和细节。
+2. 样稿不合格时先调整母版并重新导出。若命令不可用，先检查安装路径。本机可直接调用 `D:\vibe project\Inkscape\bin\inkscape.com`。
+3. 只有排查后仍无法运行，或修改后仍达不到具体美术要求时，才对无法完成的部分使用 GPT 生图（ImageGen）。交付时说明尝试过什么、哪里未达标及哪些部分用了 GPT。历史提示词也遵循此顺序。
+
+## 视觉风格与资源
+
 舰船和设备采用俯视工业科幻风格。民用舰用浅色装甲和方正货舱识别，巡逻舰用炭黑装甲、锈红分区和分叉舰首识别。船员以制服颜色和轮廓区分岗位。UI 使用深蓝面板、青色状态线和琥珀警告色。
 
 | 目录 | 可用资源 | 使用方式 |
 | --- | --- | --- |
 | `ships/` | 运输舰 `cargo_hauler.png`、巡逻舰 `patrol_ship.png` | 两张透明贴图均为 1774 × 887，舰首朝右。可作为战斗场景的 `Sprite2D` 纹理。 |
+| `effects/` | [引擎尾焰](effects/engine_plume.gdshader)、[喷管偏转](effects/nozzle_gimbal.gdshader) 和 [实机演示](effects/previews/engine_exhaust.mp4) | 巡航时两束尾焰轮廓稳定，内部明暗向后流动。预览录像不参与游戏导入。 |
 | `crew/` | 驾驶员、工程师、医务员、安保员 | 四张 344 × 556 的整身站姿用作岗位配色参考、头像或原型占位。可换装的场景人物按下方分层规则制作。 |
 | `interior/` | 甲板地板、气闸门、货箱、供电控制台 | 每个物件有独立的 `AtlasTexture`。甲板地板保留装甲板边线，可用于格子原型。 |
 | `ui/` | 俯瞰主菜单底图 `overhead_menu_galaxy.png`、星尘着色器 `galaxy_flow.gdshader`、星空与侧视银河底图、Godot 主题 `yuhang_hud_theme.tres` | 主菜单全屏显示俯瞰银河，GPU 着色器驱动左侧旋臂中的星尘。运输舰和巡逻舰以单独的贴图在右侧掠过。 |
 
 船员与舰内件共用各自的 1254 × 1254 PNG 图集。图片保留透明通道，各个 Godot 资源使用独立取样矩形方便复用。启动工程后按 **F5** 查看主菜单，从「新航行」进入内容检查。
+
+## 引擎尾焰
+
+[运输舰](ships/cargo_hauler.png)和[巡逻舰](ships/patrol_ship.png)都只有舰尾两支喷管，每支对应一个尾焰挂点。减速时两束尾焰同步收短、变暗。转向时两支喷管同向微转，尾焰随喷口转动并保持等长。现有预览上限为 5°，[驾驶训练方案](../../docs/FLIGHT_TRAINING.md)指定上限为 10°。两舰均无反推或侧喷尾焰。
+
+**新舰只在原图清晰可见的真实喷口上挂接尾焰。** 以原图左上角为坐标原点，逐一核对喷口位置与朝向。不得为表现减速、转向等动作在没有喷口的位置添加喷流。
+
+单独打开[引擎预览](../../views/ships/engine_preview.tscn)按 F6 可观看自动演示。W 前进，S 减速后倒车，A / D 转向，空格暂停，Tab 切船，C 自动减速至停稳，R 切换演示与手动。
+
+[自动停车实机录像](ui/concepts/auto_stop.mp4)展示两艘船的固定尾焰。运输舰使用星核，巡逻舰使用极光。配色跟随舰型，菜单过场、驾驶和预览共用同一规则。双焰长度与当前航速的绝对值成正比，加速改变宽度和色温。单一[投影底座](ui/flight_emitter.svg)为 380×54，发光缝中心位于 (190, 9)，在 1480×310 的仪表区域中对应 (740, 259)。
+
+将 [EngineExhaust](../../views/ships/engine_exhaust.gd) 挂在居中、舰首朝右的 `Sprite2D` 下的 `Node2D` 上。每步调用 `drive(dt, speed, acceleration, turn)`，传模拟秒数、归一化航速（0 至 1）、纵向推力与转向（−1 至 1，负值分别表示制动和左转）。暂停时停止调用或传零时间步。新舰型需登记贴图和挂点，否则隐藏喷流。
 
 ## 船员分层、伤势与动作
 
@@ -41,9 +62,25 @@
 
 先制作一个朝下的分层底模、两件上衣、一张左臂绷带和一个缺臂时的短袖口变体，配待机与走路动作。依次验证走路时换衣、包扎后仍可走路、缺臂后袖管与工具正确隐藏。第一轮通过后再补转身、走路持物、跛行和倒地。补方向时用同一处左臂伤势验证正面、背面和两个侧向的显示，确认转身后仍对应同一条手臂。
 
+## 2026-12-13 美术交接
+
+新增 [船员部件](crew/crew_parts.svg) 为手绘矢量分层图集，配合 [CrewRig](../../views/deck/crew_rig.gd) 和 [CrewMotion](../../views/deck/crew_motion.gd) 使用。原整身站姿仍作参考。新增两张透明 PNG 由内置 ImageGen 生成，已用 AtlasTexture 划分，尚待接入实际视图。外部参考素材未采用。
+
+### [interior/station_sheet.png](interior/station_sheet.png)
+
+```text
+Use case: stylized-concept. Asset type: square transparent PNG atlas of 4 distinct physical interior furnishings for the original game Yuhang, each asset isolated in its own quadrant of a strict 2x2 invisible grid. Four independent sprites, crisp orthographic directly overhead view, facing straight up, no perspective. Center each in its own quadrant, max 80% of the cell width/height, generous transparent margins and gutters. Top left: one chunky horizontal shallow U-shaped spaceship navigation desk, a curved row of bright cyan radar displays, small bronze switches, deep navy case with ivory corner plates, open to the bottom for a standing operator, no chair. Top right: one square compact ship engine core viewed from above, dark mechanical concentric armored rings and copper cooling pipes around a circular warm amber glowing center, turbine blades with worn bevels. Bottom left: one white medical treatment bed oriented horizontally, pale teal padded stretcher, aqua medical cross and folded restraint straps, medical monitor attached on upper edge. Bottom right: one horizontal cozy built-in crew sleeping bunk with off-white pillow on left, rust-orange folded blanket across right side and dark steel side panels. Functional industrial deep space salvage aesthetic, illustrated crisp cel-painted silhouettes with thick dark outlines, broad values, worn armor plating, subtle scuffs. Legible at 60 pixels. Only these four props. No surrounding floor or walls, no perspective, no shadows outside the object, no people, no labels, text, grid, borders or background, clean true transparent alpha outside each device.
+```
+
+### [sector/sites.png](sector/sites.png)
+
+```text
+Use case: stylized-concept. Production game art for Yuhang, an original atmospheric Chinese interstellar flight sim. Create a single square transparent RGBA sprite atlas. Exactly FOUR independent objects spaced in a strict invisible 2x2 grid, each centered in its quadrant, each filling 78 percent of its own cell with wide, perfectly clear alpha gutters. No environment. Top left: isolated magnificent deep-space civilian shipyard seen perfectly from above, a circular orbital dock with an irregular broken outer docking ring of chunky aged ivory armor panels around a detailed dark gray mechanical center, short radial arms, yellow safety stripes and pinprick teal runway lights. Top right: a spectacular weathered ochre and rust-orange mining planet, fully round no rings, eroded ridges and subtle surface strata, clouds of dust, luminous thin amber atmospheric edge against deep midnight shadow on lower right. Bottom left: lovely round cold blue ocean planet streaked with pale aqua islands and a luminous blue atmospheric rim and fine swirling white cloud systems, night side at lower right. Bottom right: a single remote relay outpost, angular compact weathered off-white and gunmetal truss habitat with two large battered copper solar wings stretching left and right, black industrial cooling fins, comms dish and tiny warm windows, top down. For all four objects, directional sunlight from upper left with rich deep occlusion, atmospheric and richly detailed realistic hand painted hard sci-fi concept art. Sharp strong silhouettes with broad contrast readable at 80 screen pixels, sophisticated grounded look, subtle hard-worn industrial details. Each silhouette complete including the dark side of each planet. Separate each subject with a generous fully transparent margin. True transparent background. No grid lines, no checkering, no environment, glow beyond silhouettes, distant stars, no text, no letters or numbers, no icons, no labels, no perspective on the two structures.
+```
+
 ## 图像生成记录
 
-PNG 使用内置 ImageGen 生成。以下为各图片的生成提示词，供后续补做同系列素材时参考。
+以下既有 PNG 使用内置 ImageGen 生成。以下为各图片的生成提示词，供后续补做同系列素材时参考。
 
 ### overhead_menu_galaxy.png
 

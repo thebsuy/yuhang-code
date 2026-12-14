@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CrewDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/crew_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+content_id = &"crew.engineer"
+name_key = &"crew.engineer.name"
+role = &"engineer"
+walk_speed = 3.35
+skin = Color(0.9137, 0.6745, 0.5020, 1)
+hair = Color(0.1529, 0.1373, 0.2196, 1)
+haircut = "knot"
+uniform = Color(0.9333, 0.5765, 0.1725, 1)
+trim = Color(1.0000, 0.9059, 0.6745, 1)

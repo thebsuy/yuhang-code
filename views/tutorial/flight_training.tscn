@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://views/tutorial/flight_training.gd" id="1_train"]
+[ext_resource type="Theme" path="res://assets/art/ui/yuhang_hud_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/art/ships/cargo_hauler.png" id="3_ship"]
+[ext_resource type="Script" path="res://views/ships/engine_exhaust.gd" id="4_exhaust"]
+
+[node name="FlightTraining" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+theme = ExtResource("2_theme")
+script = ExtResource("1_train")
+
+[node name="Hull" type="Sprite2D" parent="."]
+texture = ExtResource("3_ship")
+rotation = -1.5708
+
+[node name="Exhaust" type="Node2D" parent="Hull"]
+script = ExtResource("4_exhaust")

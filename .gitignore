@@ -1,1 +1,11 @@
 /.godot/
+
+# 编辑器 / 系统产生的本地临时文件，不进版本库
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 交接快照由 tools/handoff.ps1 按现场生成，不入库
+/docs/HANDOFF.md

@@ -19,3 +19,63 @@ msgstr "矿业行星"
 
 msgid "route.port_to_mine.name"
 msgstr "边境采矿航线"
+
+msgid "ship.lantern.name"
+msgstr "舷灯号"
+
+msgid "module.cargo_bay.name"
+msgstr "货舱"
+
+msgid "module.power_bus.name"
+msgstr "配电台"
+
+msgid "module.crew_bunk.name"
+msgstr "休息舱"
+
+msgid "module.loading_bay.name"
+msgstr "装卸台"
+
+msgid "module.med_cot.name"
+msgstr "医疗舱"
+
+msgid "module.helm.name"
+msgstr "驾驶台"
+
+msgid "location.relay.name"
+msgstr "远岬前哨"
+
+msgid "location.ocean.name"
+msgstr "潮汐星"
+
+msgid "crew.pilot.name"
+msgstr "陆川"
+
+msgid "crew.engineer.name"
+msgstr "沈岚"
+
+msgid "crew.medic.name"
+msgstr "白禾"
+
+msgid "crew.security.name"
+msgstr "韩铎"
+
+msgid "role.pilot.name"
+msgstr "驾驶员"
+
+msgid "role.engineer.name"
+msgstr "工程师"
+
+msgid "role.medic.name"
+msgstr "医务员"
+
+msgid "role.security.name"
+msgstr "安保员"
+
+msgid "radar.civilian.name"
+msgstr "前向雷达"
+
+msgid "radar.patrol.name"
+msgstr "全向雷达"
+
+msgid "training.patrol_range.name"
+msgstr "巡逻舰陨石靶场"

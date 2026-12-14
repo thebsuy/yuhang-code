@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" version="1.1">
+  <title>余航 图标 B — 断裂星门与余下航线</title>
+  <desc>象牙白断裂环（星门）、铜色已航行航段收束于航点节点、青色虚线表示余下航程。几何徽记，无文字。</desc>
+  <defs>
+    <clipPath id="discClipB">
+      <circle cx="256" cy="256" r="196"/>
+    </clipPath>
+
+    <radialGradient id="plateB" cx="0.34" cy="0.28" r="0.9">
+      <stop offset="0" stop-color="#15233A"/>
+      <stop offset="0.46" stop-color="#0D1728"/>
+      <stop offset="0.8" stop-color="#070C16"/>
+      <stop offset="1" stop-color="#04070C"/>
+    </radialGradient>
+
+    <linearGradient id="routeB" x1="0.02" y1="0.98" x2="0.92" y2="0.12">
+      <stop offset="0" stop-color="#7B4A2B"/>
+      <stop offset="0.34" stop-color="#BC7647"/>
+      <stop offset="0.74" stop-color="#DC9E66"/>
+      <stop offset="1" stop-color="#F4CD99"/>
+    </linearGradient>
+
+    <linearGradient id="ringB" x1="0.06" y1="0" x2="0.94" y2="1">
+      <stop offset="0" stop-color="#F7F2E5"/>
+      <stop offset="0.48" stop-color="#E1D6C0"/>
+      <stop offset="1" stop-color="#B4A78C"/>
+    </linearGradient>
+
+    <filter id="glowB" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="glowNode" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#discClipB)">
+    <circle cx="256" cy="256" r="196" fill="url(#plateB)"/>
+
+    <!-- 极细同心刻度 -->
+    <circle cx="256" cy="256" r="170" fill="none" stroke="#5C87A8" stroke-width="1.6" opacity="0.18"/>
+    <circle cx="256" cy="256" r="150" fill="none" stroke="#B5734A" stroke-width="1.6" opacity="0.20"/>
+    <g stroke="#5C87A8" stroke-width="2.2" opacity="0.28">
+      <path d="M 256 86 L 256 98"/>
+      <path d="M 256 414 L 256 426"/>
+      <path d="M 86 256 L 98 256"/>
+      <path d="M 414 256 L 426 256"/>
+    </g>
+
+    <!-- 已航行航段：由左下缺口进入，收束于航点 -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 84 406 Q 160 300 256 256" stroke="#C07A4A" stroke-width="26" opacity="0.16" filter="url(#glowB)"/>
+      <path d="M 84 406 Q 160 300 256 256" stroke="#05080F" stroke-width="28" opacity="0.9"/>
+      <path d="M 84 406 Q 160 300 256 256" stroke="url(#routeB)" stroke-width="17"/>
+      <path d="M 84 406 Q 160 300 256 256" stroke="#FFDDB0" stroke-width="3.5" opacity="0.45"/>
+    </g>
+
+    <!-- 余下航程：青绿虚线，尚未抵达右上缺口 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M 300 236 Q 348 206 386 172" stroke="#7FE7DC" stroke-width="9" opacity="0.6"
+            stroke-dasharray="2 22"/>
+      <path d="M 300 236 Q 348 206 386 172" stroke="#7FE7DC" stroke-width="9" opacity="0.14"
+            stroke-dasharray="2 22" filter="url(#glowNode)"/>
+    </g>
+
+    <!-- 断裂主环（星门），左下为宽缺口、右上为窄缺口 -->
+    <g fill="none" stroke="url(#ringB)" stroke-width="40" stroke-linecap="butt">
+      <path d="M 364.4 195.9 A 124 124 0 0 1 215.6 373.2"/>
+      <path d="M 138.7 296.4 A 124 124 0 0 1 316.1 147.5"/>
+    </g>
+    <!-- 主环内缘冷蓝细边 -->
+    <g fill="none" stroke="#7FB4D0" stroke-width="2.5" opacity="0.42">
+      <path d="M 341.3 180.4 A 98 98 0 0 1 198.6 331.6"/>
+      <path d="M 163.4 310.6 A 98 98 0 0 1 306.1 159.4"/>
+    </g>
+
+    <!-- 内侧断裂细环（铜） -->
+    <g fill="none" stroke="#C88A55" stroke-width="10" stroke-linecap="butt">
+      <path d="M 327.5 236.9 A 74 74 0 0 1 236.9 327.5"/>
+      <path d="M 184.5 275.1 A 74 74 0 0 1 275.1 184.5"/>
+    </g>
+
+    <!-- 航点节点：当前船位 -->
+    <g>
+      <circle cx="256" cy="256" r="36" fill="#EBB57C" opacity="0.20" filter="url(#glowNode)"/>
+      <circle cx="256" cy="256" r="27" fill="#0A1220"/>
+      <circle cx="256" cy="256" r="27" fill="none" stroke="#F4EEDF" stroke-width="7"/>
+      <circle cx="256" cy="256" r="9" fill="#7FE7DC"/>
+    </g>
+
+    <!-- 盘缘 -->
+    <circle cx="256" cy="256" r="194" fill="none" stroke="#04070D" stroke-width="10" opacity="0.85"/>
+    <circle cx="256" cy="256" r="188" fill="none" stroke="#6FA6C8" stroke-width="4" opacity="0.5"/>
+  </g>
+
+  <!-- 外缘冷蓝状态弧 -->
+  <g fill="none" stroke="#8FC4DC" stroke-width="4" stroke-linecap="round" opacity="0.45">
+    <path d="M 128 174 A 188 188 0 0 1 220 82"/>
+    <path d="M 384 338 A 188 188 0 0 1 292 430"/>
+  </g>
+</svg>

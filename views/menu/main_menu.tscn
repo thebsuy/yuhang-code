@@ -123,9 +123,9 @@ custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 text = "返回"
 
-[connection signal="pressed" from="Menu/Stack/Actions/Tutorial" to="." method="_show_notice" binds=["游戏教程", "教程将在新手航段开放。"]]
+[connection signal="pressed" from="Menu/Stack/Actions/Tutorial" to="." method="_start_training"]
 [connection signal="pressed" from="Menu/Stack/Actions/NewVoyage" to="." method="_on_new_voyage_pressed"]
-[connection signal="pressed" from="Menu/Stack/Actions/LoadGame" to="." method="_show_notice" binds=["载入游戏", "存档系统尚未接入当前原型。"]]
+[connection signal="pressed" from="Menu/Stack/Actions/LoadGame" to="." method="_show_training_slots"]
 [connection signal="pressed" from="Menu/Stack/Actions/Settings" to="." method="_show_settings"]
 [connection signal="pressed" from="Menu/Stack/Actions/Mods" to="." method="_show_notice" binds=["mod设置", "当前原型尚未接入 MOD 加载。"]]
 [connection signal="pressed" from="Menu/Stack/Actions/Quit" to="." method="_on_quit_pressed"]

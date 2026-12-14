@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RadarDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/radar_definition.gd" id="1_radar"]
+
+[resource]
+script = ExtResource("1_radar")
+content_id = &"radar.civilian"
+name_key = &"radar.civilian.name"
+radius = 1500.0
+arc_degrees = 150.0

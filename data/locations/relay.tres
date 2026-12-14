@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LocationDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/location_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+content_id = &"location.relay"
+name_key = &"location.relay.name"
+location_type = &"outpost"
+position_au = Vector2(0.338, 0.249)

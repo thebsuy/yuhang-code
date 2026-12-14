@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" version="1.1">
+  <title>余航 图标 C — 航向罗盘</title>
+  <desc>四向航向星、断裂铜色刻度环、青绿航点位。三色阶，最极端的小尺寸测试。</desc>
+  <defs>
+    <linearGradient id="tileC" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#16223A"/>
+      <stop offset="0.55" stop-color="#0C1322"/>
+      <stop offset="1" stop-color="#06090F"/>
+    </linearGradient>
+
+    <linearGradient id="starC" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#FBF6E9"/>
+      <stop offset="0.55" stop-color="#E8DCC6"/>
+      <stop offset="1" stop-color="#C3B698"/>
+    </linearGradient>
+
+    <linearGradient id="ringC" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#D89A62"/>
+      <stop offset="0.55" stop-color="#C07A4A"/>
+      <stop offset="1" stop-color="#8A5231"/>
+    </linearGradient>
+
+    <filter id="glowC" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- 底板：圆角方形，与外缘留出安全边距 -->
+  <rect x="58" y="58" width="396" height="396" rx="104" fill="url(#tileC)"/>
+  <rect x="58" y="58" width="396" height="396" rx="104" fill="none" stroke="#7FB4D0" stroke-width="3" opacity="0.20"/>
+
+  <!-- 断裂铜刻度环 -->
+  <g fill="none" stroke="url(#ringC)" stroke-width="10" stroke-linecap="butt">
+    <path d="M 347.5 396.9 A 168 168 0 0 1 164.5 396.9"/>
+    <path d="M 115.1 347.5 A 168 168 0 0 1 115.1 164.5"/>
+    <path d="M 164.5 115.1 A 168 168 0 0 1 347.5 115.1"/>
+    <path d="M 396.9 164.5 A 168 168 0 0 1 396.9 347.5"/>
+  </g>
+
+  <!-- 四向航向星 -->
+  <path d="M 256 116 L 298 214 L 396 256 L 298 298 L 256 396 L 214 298 L 116 256 L 214 214 Z" fill="url(#starC)"/>
+
+  <!-- 中心航点位 -->
+  <circle cx="256" cy="256" r="44" fill="#7FE7DC" opacity="0.22" filter="url(#glowC)"/>
+  <circle cx="256" cy="256" r="26" fill="#0A1220"/>
+  <circle cx="256" cy="256" r="26" fill="none" stroke="#C07A4A" stroke-width="9"/>
+  <circle cx="256" cy="256" r="9" fill="#7FE7DC"/>
+</svg>

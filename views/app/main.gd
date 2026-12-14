@@ -10,6 +10,7 @@ extends Control
 
 
 func _ready() -> void:
+	OptionHighlight.attach($Inset/Layout/BackToMenu)
 	if GameSession.state == null:
 		_status.text = "内容校验失败"
 		_status.theme_type_variation = &"AlertLabel"

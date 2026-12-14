@@ -1,10 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://views/app/main.gd" id="1_main"]
 [ext_resource type="Theme" path="res://assets/art/ui/yuhang_hud_theme.tres" id="2_hud"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/sector_background.png" id="3_sector"]
-[ext_resource type="Texture2D" path="res://assets/art/ships/cargo_hauler.png" id="4_freighter"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/edge_on_galaxy.png" id="5_galaxy"]
+[ext_resource type="PackedScene" path="res://views/ships/engine_preview.tscn" id="4_preview"]
 
 [node name="App" type="Control"]
 layout_mode = 3
@@ -93,38 +92,11 @@ theme_override_constants/separation = 8
 [node name="ShipCaption" type="Label" parent="Inset/Layout/Main/ShipBay/ShipContent"]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-text = "运输舰预览"
+text = "引擎预览     Tab 切换舰型    R 切换模式"
 
-[node name="PreviewStage" type="Control" parent="Inset/Layout/Main/ShipBay/ShipContent"]
-clip_contents = true
+[node name="PreviewStage" parent="Inset/Layout/Main/ShipBay/ShipContent" instance=ExtResource("4_preview")]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 2
-
-[node name="GalaxyBackdrop" type="TextureRect" parent="Inset/Layout/Main/ShipBay/ShipContent/PreviewStage"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_galaxy")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="FreighterPreview" type="TextureRect" parent="Inset/Layout/Main/ShipBay/ShipContent/PreviewStage"]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 0.13
-anchor_top = 0.48
-anchor_right = 0.87
-anchor_bottom = 0.98
-mouse_filter = 2
-texture = ExtResource("4_freighter")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="InfoColumn" type="CenterContainer" parent="Inset/Layout/Main"]
 layout_mode = 2

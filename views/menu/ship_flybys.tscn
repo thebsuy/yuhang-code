@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://views/menu/ship_flybys.gd" id="1_flybys"]
+[ext_resource type="Script" path="res://views/ships/engine_exhaust.gd" id="2_exhaust"]
 
 [node name="ShipFlybys" type="Control"]
 clip_contents = true
@@ -13,6 +14,9 @@ script = ExtResource("1_flybys")
 
 [node name="Ship" type="Sprite2D" parent="."]
 visible = false
+
+[node name="Exhaust" type="Node2D" parent="Ship"]
+script = ExtResource("2_exhaust")
 
 [node name="NextPass" type="Timer" parent="."]
 one_shot = true

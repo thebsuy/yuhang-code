@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" version="1.1">
+  <title>余航 图标 B v2 — 星门（近闭合）与穿越的航迹</title>
+  <desc>环心移至 (242,244)；环面 r76–108、暗内壁 r62–76；主缺口 307°–333°（右上，航迹穿出方向），结构缝 136°–148°（左下 12°）；航迹画在环体之下，被环遮挡形成纵深。</desc>
+  <defs>
+    <clipPath id="discClipV2">
+      <circle cx="256" cy="256" r="196"/>
+    </clipPath>
+    <radialGradient id="plateV2" cx="0.34" cy="0.28" r="0.92">
+      <stop offset="0" stop-color="#16253C"/>
+      <stop offset="0.46" stop-color="#0D1728"/>
+      <stop offset="0.8" stop-color="#070C16"/>
+      <stop offset="1" stop-color="#04070C"/>
+    </radialGradient>
+    <radialGradient id="boreV2" cx="0.42" cy="0.34" r="0.72">
+      <stop offset="0" stop-color="#0E1728"/>
+      <stop offset="0.55" stop-color="#080D18"/>
+      <stop offset="1" stop-color="#04070E"/>
+    </radialGradient>
+    <linearGradient id="faceV2" x1="0.12" y1="0.02" x2="0.88" y2="0.98">
+      <stop offset="0" stop-color="#F8F3E7"/>
+      <stop offset="0.34" stop-color="#E5DAC4"/>
+      <stop offset="0.68" stop-color="#CDBF9F"/>
+      <stop offset="1" stop-color="#A2937A"/>
+    </linearGradient>
+    <linearGradient id="wallV2" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#243050"/>
+      <stop offset="0.55" stop-color="#161F33"/>
+      <stop offset="1" stop-color="#0B121E"/>
+    </linearGradient>
+    <linearGradient id="trussV2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D89A62"/>
+      <stop offset="1" stop-color="#8F5229"/>
+    </linearGradient>
+    <filter id="softV2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="mistV2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="glowV2" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+
+  <g clip-path="url(#discClipV2)">
+    <!-- 底板 -->
+    <circle cx="256" cy="256" r="196" fill="url(#plateV2)"/>
+    <circle cx="256" cy="256" r="172" fill="none" stroke="#5C87A8" stroke-width="1.6" opacity="0.15"/>
+    <g stroke="#5C87A8" stroke-width="2.2" opacity="0.22">
+      <path d="M 256 86 L 256 98"/><path d="M 256 414 L 256 426"/>
+      <path d="M 86 256 L 98 256"/><path d="M 414 256 L 426 256"/>
+    </g>
+
+    <!-- 门洞 -->
+    <circle cx="242" cy="244" r="62" fill="url(#boreV2)"/>
+    <g fill="#9AC8E0" opacity="0.16">
+      <circle cx="216" cy="228" r="1.6"/><circle cx="272" cy="272" r="1.3"/>
+    </g>
+    <path d="M 242 182 A 62 62 0 0 1 304 244" fill="none" stroke="#03060B" stroke-width="13" opacity="0.5" filter="url(#softV2)"/>
+
+    <!--TRAIL-->
+
+    <!-- 环体投影 -->
+    <g fill="none" stroke="#03060B" stroke-width="32" opacity="0.5" filter="url(#softV2)" transform="translate(5 8)">
+      <path d="M 324.0 202.2 A 92 92 0 0 1 175.8 307.9"/>
+      <path d="M 164.0 292.8 A 92 92 0 0 1 297.4 170.5"/>
+    </g>
+
+    <!-- 内壁 r 62..76 -->
+    <g fill="none" stroke="url(#wallV2)" stroke-width="14" stroke-linecap="butt">
+      <path d="M 303.5 212.7 A 69 69 0 0 1 192.4 291.9"/>
+      <path d="M 183.5 280.6 A 69 69 0 0 1 283.5 188.9"/>
+    </g>
+
+    <!-- 内壁铜桁架块 -->
+    <g stroke="url(#trussV2)" stroke-width="9" stroke-linecap="butt" opacity="0.92">
+      <path d="M 301.9 260.0 L 315.4 263.7"/>
+      <path d="M 277.6 294.8 L 285.6 306.3"/>
+      <path d="M 183.7 222.8 L 170.6 218.0"/>
+      <path d="M 220.8 185.7 L 216.0 172.6"/>
+      <path d="M 263.2 185.7 L 268.0 172.6"/>
+    </g>
+
+    <!-- 环面 r 76..108 -->
+    <g fill="none" stroke="url(#faceV2)" stroke-width="32" stroke-linecap="butt">
+      <path d="M 324.0 202.2 A 92 92 0 0 1 175.8 307.9"/>
+      <path d="M 164.0 292.8 A 92 92 0 0 1 297.4 170.5"/>
+    </g>
+
+    <!-- 分段接缝 -->
+    <g stroke="#6E6449" stroke-width="2.0" opacity="0.4" stroke-linecap="butt">
+      <path d="M 318 244 L 350 244"/>
+      <path d="M 280.0 309.8 L 296.0 337.5"/>
+      <path d="M 167.2 230.8 L 135.7 225.3"/>
+      <path d="M 216.0 172.6 L 205.1 142.5"/>
+    </g>
+
+    <!-- 环面外缘投影 + 受光 -->
+    <g fill="none" stroke-width="2.2">
+      <path d="M 338.2 195.0 A 108 108 0 0 1 164.3 319.0" stroke="#0A1018" opacity="0.65" transform="translate(4 5)"/>
+      <path d="M 150.4 301.2 A 108 108 0 0 1 307.0 157.8" stroke="#0A1018" opacity="0.65" transform="translate(4 5)"/>
+      <path d="M 338.2 195.0 A 108 108 0 0 1 164.3 319.0" stroke="#FFFBF0" opacity="0.32"/>
+      <path d="M 150.4 301.2 A 108 108 0 0 1 307.0 157.8" stroke="#FFFBF0" opacity="0.26"/>
+    </g>
+
+    <!-- 内壁受光边 r=66 -->
+    <g fill="none" stroke="#7FA8C4" stroke-width="2" opacity="0.3">
+      <path d="M 300.8 214.0 A 66 66 0 0 1 194.5 289.9"/>
+      <path d="M 186.0 279.0 A 66 66 0 0 1 281.7 191.3"/>
+    </g>
+
+    <!-- 青绿灯点 -->
+    <g fill="#7FE7DC">
+      <circle cx="325.4" cy="282.9" r="3.2"/>
+      <circle cx="155.6" cy="212.5" r="2.8"/>
+      <circle cx="265.8" cy="155.1" r="2.6"/>
+    </g>
+
+    <!-- 缺口薄雾 -->
+    <g filter="url(#mistV2)">
+      <path d="M 324.0 202.2 A 92 92 0 0 1 297.4 170.5" fill="none" stroke="#9AC8E0" stroke-width="32" opacity="0.13"/>
+    </g>
+
+    <!--SHIP-->
+
+    <circle cx="256" cy="256" r="194" fill="none" stroke="#04070D" stroke-width="10" opacity="0.85"/>
+    <circle cx="256" cy="256" r="188" fill="none" stroke="#6FA6C8" stroke-width="4" opacity="0.5"/>
+  </g>
+
+  <g fill="none" stroke="#8FC4DC" stroke-width="4" stroke-linecap="round" opacity="0.42">
+    <path d="M 128 174 A 188 188 0 0 1 220 82"/>
+    <path d="M 384 338 A 188 188 0 0 1 292 430"/>
+  </g>
+</svg>

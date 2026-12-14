@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" version="1.1">
+  <title>余航 图标 A — 舷窗中的银河与运输舰</title>
+  <desc>圆盘舷窗，靛紫旋臂星云底，中央为俯视运输舰剪影，尾部青绿尾焰。</desc>
+  <defs>
+    <clipPath id="discClip">
+      <circle cx="256" cy="256" r="196"/>
+    </clipPath>
+
+    <radialGradient id="nebBase" cx="0.28" cy="0.24" r="0.95">
+      <stop offset="0" stop-color="#5E4789"/>
+      <stop offset="0.16" stop-color="#43386B"/>
+      <stop offset="0.38" stop-color="#252B4E"/>
+      <stop offset="0.64" stop-color="#111929"/>
+      <stop offset="0.85" stop-color="#070C17"/>
+      <stop offset="1" stop-color="#04070C"/>
+    </radialGradient>
+
+    <radialGradient id="coreWarm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F6D9B6" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#C9A184" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#C9A184" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bluePuff" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3E79AE" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#3E79AE" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="plumeGrad" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#F4FFFD"/>
+      <stop offset="0.24" stop-color="#B4F7EC"/>
+      <stop offset="0.60" stop-color="#63D8C9"/>
+      <stop offset="1" stop-color="#2A968D"/>
+    </linearGradient>
+
+    <linearGradient id="hullGrad" x1="0.15" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#FBF5E7"/>
+      <stop offset="0.48" stop-color="#E6DBC6"/>
+      <stop offset="1" stop-color="#BEAE95"/>
+    </linearGradient>
+
+    <linearGradient id="podGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#575F73"/>
+      <stop offset="0.55" stop-color="#3F4556"/>
+      <stop offset="1" stop-color="#262B36"/>
+    </linearGradient>
+
+    <linearGradient id="lidGrad" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#4E5768"/>
+      <stop offset="0.6" stop-color="#3C4454"/>
+      <stop offset="1" stop-color="#2C3340"/>
+    </linearGradient>
+
+    <filter id="blurHuge" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <filter id="blurBig" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="blurMid" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="ambient" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- 舷窗底盘 -->
+  <g clip-path="url(#discClip)">
+    <circle cx="256" cy="256" r="196" fill="url(#nebBase)"/>
+
+    <!-- 星云层 -->
+    <g>
+      <circle cx="150" cy="186" r="120" fill="url(#coreWarm)"/>
+      <circle cx="366" cy="338" r="128" fill="url(#bluePuff)"/>
+      <ellipse cx="330" cy="390" rx="150" ry="80" fill="#2B3F6B" opacity="0.28" filter="url(#blurHuge)"/>
+    </g>
+
+    <!-- 旋臂：更清晰的天体结构 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M 62 286 A 152 152 0 0 1 172 66" stroke="#9C82DC" stroke-width="18" opacity="0.55" filter="url(#blurMid)"/>
+      <path d="M 62 286 A 152 152 0 0 1 172 66" stroke="#C6B4F0" stroke-width="5" opacity="0.45" filter="url(#blurMid)"/>
+      <path d="M 206 64 A 142 142 0 0 1 400 246" stroke="#7E66BC" stroke-width="14" opacity="0.42" filter="url(#blurMid)"/>
+      <path d="M 96 208 A 92 92 0 0 1 210 82" stroke="#D8B695" stroke-width="12" opacity="0.32" filter="url(#blurMid)"/>
+      <path d="M 300 396 A 150 150 0 0 1 446 210" stroke="#5B7FB8" stroke-width="20" opacity="0.30" filter="url(#blurBig)"/>
+      <path d="M 108 330 A 190 190 0 0 1 226 456" stroke="#070B14" stroke-width="14" opacity="0.55" filter="url(#blurMid)"/>
+      <path d="M 330 84 A 196 196 0 0 1 456 220" stroke="#070B14" stroke-width="12" opacity="0.42" filter="url(#blurMid)"/>
+    </g>
+
+    <!-- 星点 -->
+    <g fill="#EAF6FF">
+      <circle cx="108" cy="146" r="1.9" opacity="0.9"/>
+      <circle cx="140" cy="292" r="1.4" opacity="0.6"/>
+      <circle cx="196" cy="116" r="1.2" opacity="0.5"/>
+      <circle cx="320" cy="114" r="1.6" opacity="0.7"/>
+      <circle cx="372" cy="192" r="1.2" opacity="0.5"/>
+      <circle cx="398" cy="262" r="1.9" opacity="0.75"/>
+      <circle cx="352" cy="376" r="1.4" opacity="0.6"/>
+      <circle cx="288" cy="418" r="1.2" opacity="0.45"/>
+      <circle cx="184" cy="398" r="1.6" opacity="0.6"/>
+      <circle cx="116" cy="354" r="1.0" opacity="0.4"/>
+      <circle cx="422" cy="388" r="1.0" opacity="0.35"/>
+      <circle cx="80" cy="244" r="1.2" opacity="0.4"/>
+      <circle cx="252" cy="448" r="1.0" opacity="0.3"/>
+      <circle cx="430" cy="146" r="1.2" opacity="0.45"/>
+    </g>
+    <g fill="#FFF3DE">
+      <circle cx="146" cy="204" r="2.2" opacity="0.8"/>
+      <circle cx="342" cy="246" r="1.7" opacity="0.6"/>
+      <circle cx="246" cy="142" r="1.5" opacity="0.55"/>
+    </g>
+
+    <!-- 舰船 -->
+    <ellipse cx="252" cy="262" rx="220" ry="150" fill="#050810" opacity="0.58" filter="url(#blurBig)" transform="rotate(-18 252 262)"/>
+  <g filter="url(#blurBig)">
+    <circle cx="146" cy="128" r="124" fill="#7B60AA" opacity="0.20"/>
+    <circle cx="172" cy="150" r="72" fill="#C9A6C6" opacity="0.13"/>
+    <circle cx="378" cy="386" r="110" fill="#2F5E90" opacity="0.24"/>
+    <circle cx="398" cy="352" r="58" fill="#5C87A8" opacity="0.14"/>
+  </g>
+  <g transform="translate(256 258) rotate(-18) translate(30 0) scale(0.94)">
+      <!-- 环境接触阴影 -->
+      <g opacity="0.7" filter="url(#ambient)" fill="#04070D">
+        <path d="M -96 -34 L -86 -40 L 86 -40 L 96 -34 L 96 34 L 86 40 L -86 40 L -96 34 Z"/>
+        <path d="M 96 -34 L 118 -28 L 138 -10 L 148 0 L 138 10 L 118 28 L 96 34 Z"/>
+        <path d="M -84 -40 L -84 -58 L 14 -58 L 22 -48 L 22 -40 Z"/>
+        <path d="M -84 40 L -84 58 L 14 58 L 22 48 L 22 40 Z"/>
+        <path d="M -96 -62 L -146 -62 L -154 -54 L -154 -12 L -146 -6 L -96 -6 Z"/>
+        <path d="M -96 62 L -146 62 L -154 54 L -154 12 L -146 6 L -96 6 Z"/>
+      </g>
+
+      <!-- 尾焰 -->
+      <g filter="url(#blurBig)">
+        <circle cx="-160" cy="-33" r="15" fill="#7FE7DC" opacity="0.38"/>
+        <circle cx="-160" cy="33" r="15" fill="#7FE7DC" opacity="0.38"/>
+      </g>
+      <path d="M -154 -50 C -176 -50, -200 -40, -218 -31 C -200 -22, -176 -16, -154 -16 Z" fill="url(#plumeGrad)"/>
+      <path d="M -154 50 C -176 50, -200 40, -218 31 C -200 22, -176 16, -154 16 Z" fill="url(#plumeGrad)"/>
+      <g fill="#FBFFFE" opacity="0.9">
+        <path d="M -154 -34 C -168 -34, -186 -32.5, -202 -31 C -186 -29.5, -168 -25, -154 -25 Z"/>
+        <path d="M -154 34 C -168 34, -186 32.5, -202 31 C -186 29.5, -168 25, -154 25 Z"/>
+      </g>
+
+      <!-- 上/下侧舷外挂 -->
+      <path d="M -84 -40 L -84 -58 L 14 -58 L 22 -48 L 22 -40 Z" fill="url(#hullGrad)"/>
+      <path d="M -84 40 L -84 58 L 14 58 L 22 48 L 22 40 Z" fill="url(#hullGrad)"/>
+      <g stroke="#1B2230" stroke-width="2.5" opacity="0.35">
+        <path d="M -70 -58 L -70 -41"/>
+        <path d="M -70 58 L -70 41"/>
+      </g>
+      <g fill="#5E9A9E" opacity="0.9">
+        <path d="M -52 -53 L -40 -53 L -46 -45 L -58 -45 Z"/>
+        <path d="M -40 -53 L -28 -53 L -34 -45 L -46 -45 Z"/>
+        <path d="M -52 53 L -40 53 L -46 45 L -58 45 Z"/>
+        <path d="M -40 53 L -28 53 L -34 45 L -46 45 Z"/>
+      </g>
+
+      <!-- 引擎舱 -->
+      <path d="M -96 -62 L -146 -62 L -154 -54 L -154 -12 L -146 -6 L -96 -6 Z" fill="url(#podGrad)"/>
+      <path d="M -96 62 L -146 62 L -154 54 L -154 12 L -146 6 L -96 6 Z" fill="url(#podGrad)"/>
+      <g fill="#5E9A9E" opacity="0.85">
+        <path d="M -130 -54 L -118 -54 L -124 -46 L -136 -46 Z"/>
+        <path d="M -118 -54 L -106 -54 L -112 -46 L -124 -46 Z"/>
+        <path d="M -130 54 L -118 54 L -124 46 L -136 46 Z"/>
+        <path d="M -118 54 L -106 54 L -112 46 L -124 46 Z"/>
+      </g>
+      <path d="M -150 -54 L -150 -12" stroke="#0C1018" stroke-width="5" opacity="0.5"/>
+      <path d="M -150 54 L -150 12" stroke="#0C1018" stroke-width="5" opacity="0.5"/>
+
+      <!-- 主船体 -->
+      <path d="M -96 -34 L -86 -40 L 86 -40 L 96 -34 L 96 34 L 86 40 L -86 40 L -96 34 Z" fill="url(#hullGrad)"/>
+      <!-- 舰首 -->
+      <path d="M 96 -34 L 118 -28 L 138 -10 L 148 0 L 138 10 L 118 28 L 96 34 Z" fill="url(#hullGrad)"/>
+
+      <!-- 三块货舱盖 -->
+      <g>
+        <rect x="-78" y="-30" width="48" height="60" rx="4" fill="url(#lidGrad)"/>
+        <rect x="-24" y="-30" width="48" height="60" rx="4" fill="url(#lidGrad)"/>
+        <rect x="30" y="-30" width="48" height="60" rx="4" fill="url(#lidGrad)"/>
+        <g fill="none" stroke="#8E9BB0" stroke-width="1.6" opacity="0.35">
+          <rect x="-78" y="-30" width="48" height="60" rx="4"/>
+          <rect x="-24" y="-30" width="48" height="60" rx="4"/>
+          <rect x="30" y="-30" width="48" height="60" rx="4"/>
+        </g>
+      </g>
+
+      <!-- 舰首细节 -->
+      <path d="M 102 -27 L 112 -23 L 112 23 L 102 27 Z" fill="#D99A4E" opacity="0.9"/>
+      <path d="M 120 -20 L 138 -10 L 146 0 L 138 10 L 120 20 Z" fill="#2C3547" opacity="0.75"/>
+      <path d="M 124 -13 L 136 -6" stroke="#9FE8E4" stroke-width="3" opacity="0.7"/>
+      <path d="M 124 13 L 136 6" stroke="#9FE8E4" stroke-width="3" opacity="0.7"/>
+
+      <!-- 船体缝线 -->
+      <g stroke="#1B2230" stroke-width="2.2" opacity="0.30">
+        <path d="M -84 -40 L -84 40"/>
+        <path d="M 24 -40 L 24 40"/>
+        <path d="M 84 -38 L 84 38"/>
+      </g>
+      <circle cx="-94" cy="-18" r="2.6" fill="#F6C07A" opacity="0.95"/>
+      <circle cx="-94" cy="18" r="2.6" fill="#F6C07A" opacity="0.95"/>
+    </g>
+
+    <circle cx="256" cy="256" r="192" fill="none" stroke="#7FE7DC" stroke-width="1.5" opacity="0.16"/>
+  </g>
+
+  <!-- 舷窗外的青色状态弧 -->
+  <g fill="none" stroke="#6FD8D6" stroke-width="5" stroke-linecap="round">
+    <path d="M 77.5 191 A 189 189 0 0 1 191 77.5" opacity="0.9"/>
+    <path d="M 440.5 323 A 189 189 0 0 1 323 440.5" opacity="0.35"/>
+  </g>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#38618A" stroke-width="3" opacity="0.5"/>
+</svg>
