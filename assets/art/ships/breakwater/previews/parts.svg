@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 864 344" width="864" height="344">
+  <title>镇澜号 · 钛金属回转座 · 同倍率</title>
+  <defs>
+    <radialGradient id="back" cy=".4" r=".75">
+      <stop stop-color="#1e2d3b"/>
+      <stop offset="1" stop-color="#0b111b"/>
+    </radialGradient>
+  </defs>
+  <rect width="864" height="344" fill="url(#back)"/>
+  <g transform="translate(173 138)" text-anchor="middle">
+    <image xlink:href="../mount_large.png" x="-108" y="-108" width="216" height="216"/>
+    <text y="145" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif" font-size="20" fill="#f3b774">大型  × 2</text>
+    <text y="171" font-family="Consolas, monospace" font-size="15" fill="#a4b5c2">216 × 216 px</text>
+  </g>
+  <g transform="translate(462 138)" text-anchor="middle">
+    <image xlink:href="../mount_medium.png" x="-64" y="-64" width="128" height="128"/>
+    <text y="145" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif" font-size="20" fill="#94ced7">中型  × 3</text>
+    <text y="171" font-family="Consolas, monospace" font-size="15" fill="#a4b5c2">128 × 128 px</text>
+  </g>
+  <g transform="translate(712 138)" text-anchor="middle">
+    <image xlink:href="../mount_small.png" x="-36" y="-36" width="72" height="72"/>
+    <text y="145" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif" font-size="20" fill="#deddd4">小型  × 8</text>
+    <text y="171" font-family="Consolas, monospace" font-size="15" fill="#a4b5c2">72 × 72 px</text>
+  </g>
+</svg>

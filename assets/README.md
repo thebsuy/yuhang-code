@@ -7,7 +7,7 @@
 | 目录 | 内容与使用状态 |
 | --- | --- |
 | [art/ui/](art/ui/) | [主菜单](../views/menu/main_menu.tscn)的俯瞰银河、星尘动效和主题已实测。星空与侧视银河用于内容检查。 |
-| [art/ships/](art/ships/) | 运输舰和巡逻舰均为舰首朝右的透明贴图，已用于主菜单。 |
+| [art/ships/](art/ships/) | 运输舰和巡逻舰已用于主菜单。[战列舰「镇澜号」](art/README.md#战列舰镇澜号)含独立船体、三种空座和组合图，可在独立场景里对照舷灯号。 |
 | [art/crew/](art/crew/) | [分层部件](art/crew/crew_parts.svg)已接入[船员模型](../views/deck/crew_rig.tscn)，待在甲板实测。四种整身站姿仅供参考或占位。 |
 | [art/interior/](art/interior/) | 甲板物件与舱内设备共两套图集，已切出 8 个 `.tres`，待在甲板实测。 |
 | [art/sector/](art/sector/) | [星区图集](art/sector/sites.png)已切出 4 个地点，待接入星图。 |

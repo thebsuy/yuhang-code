@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#fff8a8" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#ffad31" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ff520c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#ffe882"/>
+      <stop offset=".35" stop-color="#ffac28"/>
+      <stop offset="1" stop-color="#ff5913"/>
+    </linearGradient>
+    <linearGradient id="core">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#fffde2"/>
+      <stop offset="1" stop-color="#ffda51"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="75" cy="40" rx="75" ry="40" fill="url(#glow)"/>
+  <ellipse cx="114" cy="40" rx="114" ry="29" fill="url(#glow)"/>
+  <g fill="url(#edge)">
+    <path d="M8 34 32 27 24 10 57 25 49 16 93 25 81 19 160 28 143 30 237 35 107 38 67 35 42 42Z"/>
+    <path d="M8 46 42 39 79 46 119 42 211 48 128 51 157 57 90 54 107 63 63 55 31 72 38 55Z"/>
+  </g>
+  <path fill="url(#core)" d="M8 31 48 31 39 22 71 30 100 29 189 34 89 35 48 39 91 48 163 47 80 52 60 49 46 57 47 49 8 49 8 43 26 40 8 37Z"/>
+  <path fill="#ffc854" d="M70 7 105 18 91 16ZM135 16 157 22 143 20ZM116 63 149 60 130 64ZM48 71 68 62 62 68ZM20 21 11 12 15 19Z"/>
+</svg>

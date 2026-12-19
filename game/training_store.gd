@@ -30,7 +30,6 @@ func save(slot: int, flight: TrainingFlight) -> Error:
 		"version": VERSION, "time": Time.get_datetime_string_from_system(false, true),
 		"ship": flight.ship_id, "x": flight.center.x, "y": flight.center.y,
 		"vx": flight.velocity.x, "vy": flight.velocity.y, "speed": flight.speed,
-		"auto_braking": flight.auto_braking,
 		"range": flight.range_state.snapshot(),
 		"heading": flight.heading, "turn": flight.turn_rate, "elapsed": flight.elapsed,
 		"lesson": flight.lesson, "coast": flight.coast, "left": flight.left, "right": flight.right,
@@ -76,8 +75,6 @@ func _read(source: String) -> Dictionary:
 		return {}
 	if not data.get("ship") is String or not TrainingFlight.RADARS.has(StringName(data.ship)):
 		return {}
-	if not data.get("auto_braking", false) is bool:
-		return {}
 	if data.has("range") and (not data.range is Dictionary or not PatrolRange.new(registry).restore(data.range)):
 		return {}
 	var limits := {
@@ -110,13 +107,13 @@ func restore(slot: int) -> TrainingFlight:
 	flight.center = Vector2(data.x, data.y)
 	flight.velocity = Vector2(data.vx, data.vy)
 	flight.speed = data.speed
-	if data.get("auto_braking", false):
-		flight.brake_to_stop()
 	flight.heading = data.heading
 	if not flight.range_state.restore(data.get("range", {})):
 		return null
 	if flight.ship_id == TrainingFlight.PATROL and (not data.has("range") or flight.range_state.rocks.is_empty()):
 		flight.range_state.place(flight.center, flight.heading)
+	if flight.ship_id == TrainingFlight.PATROL:
+		flight.resolve_contacts()
 	flight.turn_rate = data.turn
 	flight.elapsed = data.elapsed
 	flight.lesson = int(data.lesson) as TrainingFlight.Lesson

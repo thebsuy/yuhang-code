@@ -9,7 +9,7 @@ var automatic := true
 var elapsed := 0.0
 var throttle := 0.0
 var frozen := false
-var auto_braking := false
+var braking := false
 var _angle := 0.0
 var _turn := 0.0
 var _velocity_change := 0.0
@@ -38,13 +38,13 @@ func _ship_layout() -> void:
 
 func _switch_ship() -> void:
 	hull.texture = EngineExhaust.PATROL if hull.texture == EngineExhaust.FREIGHTER else EngineExhaust.FREIGHTER
-	_switch.text = "巡逻舰  ⇄" if hull.texture == EngineExhaust.PATROL else "运输舰  ⇄"
+	_switch.text = TrainingFlight.PATROL_NAME + "  ⇄" if hull.texture == EngineExhaust.PATROL else "运输舰  ⇄"
 	_ship_layout()
 
 
 func _toggle_mode() -> void:
 	automatic = not automatic
-	auto_braking = false
+	braking = false
 	elapsed = 0.0
 	_refresh()
 
@@ -68,7 +68,6 @@ func _input(event: InputEvent) -> void:
 			if frozen:
 				return
 			automatic = false
-			auto_braking = throttle != 0.0 or not flight.velocity.is_zero_approx()
 		KEY_ESCAPE:
 			get_viewport().set_input_as_handled()
 			if self == get_tree().current_scene:
@@ -99,14 +98,14 @@ func _physics_process(dt: float) -> void:
 			command.x = 1.0
 		elif elapsed >= 9.5:
 			command.y = 1.0
-	step(dt, command)
+	step(dt, command, Input.is_physical_key_pressed(KEY_C))
 
 
-func step(dt: float, command: Vector2) -> void:
+func step(dt: float, command: Vector2, brake_held := false) -> void:
 	if dt <= 0.0:
 		return
 	var old_throttle := throttle
-	if auto_braking or throttle * command.y > 0.0:
+	if brake_held or throttle * command.y > 0.0:
 		throttle = move_toward(throttle, 0.0, dt * 0.5)
 		if absf(throttle) < 0.00001:
 			throttle = 0.0
@@ -115,8 +114,7 @@ func step(dt: float, command: Vector2) -> void:
 	flight.controls = Vector2(command.x, -throttle)
 	flight.advance(dt, true, 1.0)
 	var speed := flight.velocity.length()
-	if throttle == 0.0 and speed == 0.0:
-		auto_braking = false
+	braking = brake_held and (throttle != 0.0 or speed != 0.0)
 	# Remove the camera's follow rotation. A modest lead keeps the full hull
 	# in frame, including the plume, even during a continuous turn.
 	_turn = clampf(flight.turn_rate / 1.18, -1.0, 1.0)
@@ -136,8 +134,8 @@ func _refresh() -> void:
 	var label := "恒速"
 	if flight.velocity.is_zero_approx():
 		label = "待机"
-	if auto_braking:
-		label = "自动制动"
+	if braking:
+		label = "制动中"
 	elif throttle < 0.0:
 		label = "倒车"
 	elif absf(_turn) > 0.05:

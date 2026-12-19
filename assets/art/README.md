@@ -13,12 +13,31 @@
 | 目录 | 可用资源 | 使用方式 |
 | --- | --- | --- |
 | `ships/` | 运输舰 `cargo_hauler.png`、巡逻舰 `patrol_ship.png` | 两张透明贴图均为 1774 × 887，舰首朝右。可作为战斗场景的 `Sprite2D` 纹理。 |
+| [`ships/breakwater/`](ships/breakwater/) | 战列舰「镇澜号」与 13 个空置武器安装位 | 3840 × 1920，舰首朝右。用于[独立预览](../../views/ships/breakwater_preview.tscn)，未加入驾驶训练。 |
 | `effects/` | [引擎尾焰](effects/engine_plume.gdshader)、[喷管偏转](effects/nozzle_gimbal.gdshader) 和 [实机演示](effects/previews/engine_exhaust.mp4) | 巡航时两束尾焰轮廓稳定，内部明暗向后流动。预览录像不参与游戏导入。 |
 | `crew/` | 驾驶员、工程师、医务员、安保员 | 四张 344 × 556 的整身站姿用作岗位配色参考、头像或原型占位。可换装的场景人物按下方分层规则制作。 |
 | `interior/` | 甲板地板、气闸门、货箱、供电控制台 | 每个物件有独立的 `AtlasTexture`。甲板地板保留装甲板边线，可用于格子原型。 |
 | `ui/` | 俯瞰主菜单底图 `overhead_menu_galaxy.png`、星尘着色器 `galaxy_flow.gdshader`、星空与侧视银河底图、Godot 主题 `yuhang_hud_theme.tres` | 主菜单全屏显示俯瞰银河，GPU 着色器驱动左侧旋臂中的星尘。运输舰和巡逻舰以单独的贴图在右侧掠过。 |
 
 船员与舰内件共用各自的 1254 × 1254 PNG 图集。图片保留透明通道，各个 Godot 资源使用独立取样矩形方便复用。启动工程后按 **F5** 查看主菜单，从「新航行」进入内容检查。
+
+## 战列舰「镇澜号」
+
+「镇澜号」为美术暂名。用 Inkscape 绘制的[三种回转座](ships/breakwater/previews/parts.png)均采用钛金属卡槽，分段导轨和卡舌嵌在压边下方，槽底内凹。三种座的长宽均为初版的一半。回转座支持武器转向，具体射界由装配的武器和所在位置决定，圆形外圈不代表 360° 射界。
+
+两座大型槽并排布置在舰桥前方，舰艏中槽位于两条火线之间。两肩中槽与舷侧小槽错开，给主副炮预留向前的射线。
+
+打开[独立预览](../../views/ships/breakwater_preview.tscn)按 F6。按 1 看[整舰](ships/breakwater/previews/ship.png)，2 看[槽位编号](ships/breakwater/previews/mounts.png)，3 [与舷灯号同倍率对照](ships/breakwater/previews/scale.png)。Tab 依次切换，Esc 退出。按 50% 不透明度取轮廓，镇澜号为 3706 × 1807 像素，舷灯号为 1685 × 757 像素。
+
+| 透明贴图 | 画布 | 放置位置 |
+| --- | --- | --- |
+| [大型](ships/breakwater/mount_large.png) | 216 × 216 | L1、L2 在前甲板，左右并列 |
+| [中型](ships/breakwater/mount_medium.png) | 128 × 128 | M1 在舰艏中线，M2、M3 在舰桥两肩 |
+| [小型](ships/breakwater/mount_small.png) | 72 × 72 | S1 至 S8 从艏至艉分四对，每对单号在图上方 |
+
+- [分层场景](../../views/ships/breakwater.tscn)以[船体](ships/breakwater/hull.png)为根节点，原点在图心。每个 `Mounts` 子节点的位置是相对图片左上角的中心像素坐标，向右为正 X，向下为正 Y。[回转座](../../views/ships/traversing_mount.tscn)的贴图保持固定。将武器挂在对应的 `Pivot` 下，例如 `Mounts/L1/Pivot`，让武器绕槽心转动。
+- [整舰 PNG](ships/breakwater/battleship.png)已含全部空座，直接用于静态展示。要编辑图层，打开 [Inkscape 母版](ships/breakwater/source/battleship.svg)。隐藏「钛制回转座」图层可单看完整甲板。
+- 四支舰艉喷管都朝左。主喷口中心在 (88, 742)、(88, 1178)，外侧喷口在 (296, 457)、(296, 1463)。独立预览不产生尾焰。
 
 ## 引擎尾焰
 

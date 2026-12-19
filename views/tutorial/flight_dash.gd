@@ -47,6 +47,8 @@ func sync(state: TrainingFlight, motion: bool) -> void:
 	plate.set_shader_parameter(&"velocity", absf(state.speed) / TrainingFlight.MAX_SPEED)
 	var key := "%d/%d/%s/%s/%d/%d/%d" % [TrainingFlight.indicated_speed(state.speed), state.bearing(), state.status(),
 		state.ship_id, state.hull_integrity, state.engine_integrity, signi(roundi(state.turn_rate * 10))]
+	if state.ship_id == TrainingFlight.PATROL:
+		key += "/%d/%d/%s" % [state.range_state.ammo, ceili(state.range_state.reload_left * 10), state.range_state.outside]
 	if key != _readings:
 		_readings = key
 		silhouette.texture = EngineExhaust.FREIGHTER if state.ship_id == TrainingFlight.FREIGHTER else EngineExhaust.PATROL
@@ -107,7 +109,7 @@ func _systems() -> void:
 		var a := PI * 0.5 * i
 		draw_arc(mid, 66, a + 0.15, a + 1.42, 32, DIM, 1.6, true)
 		draw_circle(mid + Vector2.from_angle(a) * 66, 2.5, CYAN)
-	_text(338, 80, "舷灯号   /   运输舰" if flight.ship_id == TrainingFlight.FREIGHTER else "巡逻舰", 21, WHITE)
+	_text(338, 80, "舷灯号   /   运输舰" if flight.ship_id == TrainingFlight.FREIGHTER else TrainingFlight.PATROL_NAME + "   /   巡逻舰", 21, WHITE)
 	for i in 2:
 		var y := 117 + 33 * i
 		var value := flight.hull_integrity if i == 0 else flight.engine_integrity
@@ -128,9 +130,20 @@ func _center_systems() -> void:
 	_text(567, 77, "能源系统", 25, WHITE)
 	_text(913, 77, "武器系统", 25, WHITE)
 	_text(567, 122, "在线", 30, MINT)
-	_text(913, 122, "未安装", 28, ICE)
 	_text(567, 170, "储备   —   EU", 20, ICE)
-	_text(913, 170, "弹药    —", 20, ICE)
+	if flight.ship_id == TrainingFlight.PATROL:
+		var sim := flight.range_state
+		var busy := sim.reload_left > 0.0
+		var status := "射界外" if sim.outside else "双联舰炮"
+		if busy:
+			status = "换舱 %.1fs" % (ceili(sim.reload_left * 10) * 0.1)
+		_text(913, 122, status, 25, Color("ffbc76") if busy or sim.outside else MINT)
+		_text(913, 170, "%03d / %d   ∞" % [sim.ammo, sim.spec.capacity], 21, WHITE)
+		if busy:
+			draw_rect(Rect2(836, 190, 154 * (1.0 - sim.reload_left / sim.spec.reload_seconds), 3), CYAN)
+	else:
+		_text(913, 122, "未安装", 28, ICE)
+		_text(913, 170, "弹药    —", 20, ICE)
 	for side: int in [-1, 1]:
 		for y in [98, 147]:
 			var start := Vector2(740 + side * 86, y)

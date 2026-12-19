@@ -23,6 +23,8 @@ const FIRST_SHIP := &"ship.lantern"
 
 
 func _ready() -> void:
+	if DisplayServer.get_name() != "headless":
+		Input.set_custom_mouse_cursor(preload("res://assets/art/ui/flight_pointer.svg"), Input.CURSOR_ARROW, Vector2(2,2))
 	content_errors = content.refresh()
 	start_new_voyage()
 

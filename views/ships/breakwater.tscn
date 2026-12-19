@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/ships/breakwater/hull.png" id="1_hull"]
+[ext_resource type="Texture2D" path="res://assets/art/ships/breakwater/mount_large.png" id="2_large"]
+[ext_resource type="Texture2D" path="res://assets/art/ships/breakwater/mount_medium.png" id="3_medium"]
+[ext_resource type="Texture2D" path="res://assets/art/ships/breakwater/mount_small.png" id="4_small"]
+[ext_resource type="PackedScene" path="res://views/ships/traversing_mount.tscn" id="5_mount"]
+
+[node name="Breakwater" type="Sprite2D"]
+texture_filter = 4
+texture = ExtResource("1_hull")
+
+[node name="Mounts" type="Node2D" parent="."]
+position = Vector2(-1920, -960)
+
+[node name="L1" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(2472, 722)
+texture = ExtResource("2_large")
+
+[node name="L2" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(2472, 1198)
+texture = ExtResource("2_large")
+
+[node name="M1" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(3104, 960)
+texture = ExtResource("3_medium")
+
+[node name="M2" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(1992, 444)
+texture = ExtResource("3_medium")
+
+[node name="M3" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(1992, 1476)
+texture = ExtResource("3_medium")
+
+[node name="S1" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(2992, 572)
+texture = ExtResource("4_small")
+
+[node name="S2" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(2992, 1348)
+texture = ExtResource("4_small")
+
+[node name="S3" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(2472, 338)
+texture = ExtResource("4_small")
+
+[node name="S4" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(2472, 1582)
+texture = ExtResource("4_small")
+
+[node name="S5" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(1664, 188)
+texture = ExtResource("4_small")
+
+[node name="S6" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(1664, 1732)
+texture = ExtResource("4_small")
+
+[node name="S7" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(940, 266)
+texture = ExtResource("4_small")
+
+[node name="S8" parent="Mounts" instance=ExtResource("5_mount")]
+position = Vector2(940, 1654)
+texture = ExtResource("4_small")

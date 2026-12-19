@@ -4,6 +4,9 @@ extends Control
 const CYAN := Color("41f2ff")
 const PALE := Color("ccf7ff")
 const FAINT := Color(0.25, 0.83, 0.93, 0.34)
+const HUD_ORIGIN := Vector2(21,19)
+const GROUP_EDIT := 2
+const GROUP_AREAS := [Rect2(13,260,73,24), Rect2(92,260,73,24), Rect2(13,232,152,25)]
 var flight: TrainingFlight
 var expanded := false:
 	set(value):
@@ -40,13 +43,22 @@ func _label(at: Vector2, value: String, height := 13, tint := Color.WHITE, cente
 	draw_string(font, p, value, HORIZONTAL_ALIGNMENT_LEFT, -1, height, tint)
 
 
+func group_at(point: Vector2) -> int:
+	if expanded or flight.ship_id != TrainingFlight.PATROL:
+		return -1
+	for i in GROUP_AREAS.size():
+		if GROUP_AREAS[i].has_point((point - HUD_ORIGIN) / ui_scale):
+			return i
+	return -1
+
+
 func _draw() -> void:
 	if flight == null:
 		return
 	if expanded:
 		_map()
 		return
-	draw_set_transform(Vector2(21,19), 0, Vector2.ONE * ui_scale)
+	draw_set_transform(HUD_ORIGIN, 0, Vector2.ONE * ui_scale)
 	var guided := flight.lesson < TrainingFlight.Lesson.DONE
 	draw_rect(Rect2(0, 0, 2, 37), CYAN)
 	_label(Vector2(13, 8), "驾驶训练" if guided else "自由驾驶", 18, Color.WHITE, false)
@@ -62,10 +74,29 @@ func _draw() -> void:
 		_label(p, key, 11)
 		_label(p + Vector2(20,0), ["前进","减速 / 倒车","左转","右转","暂停","跳过"][i], 12, Color.WHITE, false)
 	var key_pos := Vector2(26, 125)
-	var tint := Color("ffbc76") if flight.auto_braking else PALE
+	var tint := Color("ffbc76") if flight.braking else PALE
 	draw_rect(Rect2(key_pos - Vector2(13,8),Vector2(26,16)), tint, false, 1.0)
 	_label(key_pos, "C", 11)
-	_label(key_pos + Vector2(20, 0), "自动停车", 12, tint, false)
+	_label(key_pos + Vector2(20, 0), "按住减速", 12, tint, false)
+	if flight.ship_id == TrainingFlight.PATROL:
+		var sim := flight.range_state
+		_label(Vector2(13,153), "陨石靶场    击碎 %02d" % sim.destroyed, 14, CYAN, false)
+		_label(Vector2(13,175), "左键 射击    空格 正前方", 12, Color.WHITE, false)
+		_label(Vector2(13,195), "R 换舱    T 布靶    滚轮 缩放", 12, PALE, false)
+		_label(Vector2(13,215), "%d°   /   %d U     F 运输舰" % [sim.spec.arc_degrees, sim.spec.distance], 12, PALE, false)
+		var hovered := group_at(get_local_mouse_position())
+		if hovered >= 0:
+			draw_rect(GROUP_AREAS[hovered].grow(2), Color("39768d"))
+		_label(Vector2(13,244), "B    武器编组", 14, CYAN, false)
+		for index in 2:
+			var active := index == sim.active_group
+			var area: Rect2 = GROUP_AREAS[index]
+			var ink := Color("ffcf83") if active else (PALE if sim.groups.has(index) else Color("758b97"))
+			draw_rect(area, Color("082332e0"))
+			draw_rect(area, ink, false)
+			_label(area.get_center(), "%d   %s" % [index + 1, sim.group_label(index)], 12, ink)
+	else:
+		_label(Vector2(13,151), "F    " + TrainingFlight.PATROL_NAME + " · 陨石靶场", 13, CYAN, false)
 	var origin := Vector2(size.x - 85 * ui_scale, 89 * ui_scale)
 	draw_set_transform(origin, 0, Vector2.ONE * ui_scale)
 	_radar(67.0, false)
@@ -97,7 +128,7 @@ func _map() -> void:
 	draw_set_transform(origin, 0)
 	var shown := _radar(r, true)
 	draw_set_transform(Vector2.ZERO)
-	var kind := "运输舰" if flight.ship_id == TrainingFlight.FREIGHTER else "巡逻舰"
+	var kind := "运输舰" if flight.ship_id == TrainingFlight.FREIGHTER else TrainingFlight.PATROL_NAME + "·巡逻舰"
 	var mode := "前向雷达" if sensor.arc_degrees < 360 else "全向雷达"
 	draw_rect(Rect2(24, 23, 2, 43), CYAN)
 	_label(Vector2(37,33), "战术地图", 20, Color.WHITE, false)
@@ -108,7 +139,7 @@ func _map() -> void:
 	_label(Vector2(24,size.y-54), "航向   %03d°" % flight.bearing(), 15, PALE, false)
 	var caption := "倒车" if flight.speed < 0.0 else "航速"
 	_label(Vector2(24,size.y-29), "%s   %03d U/s" % [caption, TrainingFlight.indicated_speed(flight.speed)], 15, Color.WHITE, false)
-	_label(Vector2(172,size.y-29), "自动制动中" if flight.auto_braking else "C   自动停车", 13, PALE, false)
+	_label(Vector2(172,size.y-29), "制动中" if flight.braking else "C   按住减速", 13, PALE, false)
 	_label(Vector2(size.x-85,size.y-54), "探测信标   %02d" % shown, 14, CYAN)
 	_label(Vector2(size.x-85,size.y-29), "每格   250 U", 12, PALE)
 
@@ -166,6 +197,18 @@ func _radar(r: float, large: bool) -> int:
 			last = p
 	draw_line(center, tip, Color(0,0.94,1,0.16), 5, true)
 	draw_line(center, tip, CYAN, 1.5, true)
+	if flight.ship_id == TrainingFlight.PATROL:
+		var sim := flight.range_state
+		var arc := deg_to_rad(sim.spec.arc_degrees) * 0.5
+		var limit := r * sim.spec.distance / sensor.radius
+		var gold := Color("ffbf68")
+		draw_arc(center, limit, aim-arc, aim+arc, 48, gold, 1.3, true)
+		for side in [-1,1]:
+			draw_line(center, Vector2.from_angle(aim + side * arc) * limit, Color(gold,0.55), 1, true)
+		for rock in sim.rocks:
+			var delta := rock.point - flight.center
+			if rock.hp > 0 and sensor.covers(delta, flight.heading):
+				draw_circle(delta * (r / sensor.radius), 3.4 if large else 1.8, gold)
 	var shown := 0
 	for point in flight.contacts:
 		var relative := point - flight.center

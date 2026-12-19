@@ -5,6 +5,11 @@ const OCEAN := preload("res://assets/art/sector/ocean.tres")
 var flight: TrainingFlight
 var hud := TrainingHud.new()
 var menu := TrainingMenu.new()
+var field := RangeDisplay.new()
+var zoom := 1.0
+var firing := false
+var tap := false
+var cursor := Vector2.ZERO
 var follow := 1.0
 var response := 1.0
 var offset := Vector2.ZERO
@@ -24,6 +29,7 @@ func _ready() -> void:
 	rng.seed = 723
 	for i in 255:
 		_stars.append(Vector3(rng.randf(), rng.randf(), rng.randf_range(0.2, 1.0)))
+	add_child(field)
 	add_child(hud)
 	add_child(menu)
 	menu.registry = GameSession.content
@@ -31,6 +37,7 @@ func _ready() -> void:
 	menu.resumed.connect(_resume)
 	menu.replaced.connect(_replace)
 	menu.options_changed.connect(_options)
+	menu.visibility_changed.connect(_update_pointer)
 	exhaust.deflection_limit = deg_to_rad(10)
 	_replace(GameSession.training if GameSession.training else TrainingFlight.new(GameSession.content))
 	resized.connect(_layout)
@@ -39,6 +46,8 @@ func _ready() -> void:
 
 
 func _replace(state: TrainingFlight) -> void:
+	zoom = 1.0
+	field.bind(state)
 	flight = state
 	GameSession.training = flight
 	menu.flight = flight
@@ -52,6 +61,7 @@ func _replace(state: TrainingFlight) -> void:
 
 
 func _exit_tree() -> void:
+	_show_pointer()
 	get_tree().auto_accept_quit = _was_auto_quit
 	GameSession.training = null
 
@@ -59,11 +69,38 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
 		menu.confirm_exit("quit")
-	elif what == NOTIFICATION_WM_MOUSE_EXIT:
+	elif what == NOTIFICATION_WM_MOUSE_EXIT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		pointer_active = false
+		firing = false
+		tap = false
+		_show_pointer()
+
+
+func _show_pointer() -> void:
+	if Input.mouse_mode == Input.MOUSE_MODE_HIDDEN:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _aiming_with_mouse() -> bool:
+	return pointer_active and cursor.y < hud.dash.position.y and not hud.expanded and hud.group_at(cursor) < 0
+
+
+func _update_pointer() -> void:
+	if not flight or not is_inside_tree():
+		return
+	var aiming := flight.ship_id == TrainingFlight.PATROL and not hud.expanded and not menu.visible
+	field.show_reticle = aiming and (_aiming_with_mouse() or Input.is_physical_key_pressed(KEY_SPACE))
+	if field.show_reticle:
+		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	else:
+		_show_pointer()
+	field.queue_redraw()
 
 
 func _options() -> void:
+	firing = false
+	tap = false
 	hud.motion = menu.option("motion", 1.0) > 0
 	hud.ui_scale = clampf(menu.option("scale", 1.0), 0.85, 1.1)
 	hud.modulate.a = clampf(menu.option("opacity", 1.0), 0.5, 1.0)
@@ -81,21 +118,74 @@ func _resume() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and not menu.visible:
 		pointer_active = true
+		cursor = event.position
+	var patrol := flight.ship_id == TrainingFlight.PATROL
+	if patrol and not menu.visible and not hud.expanded and event is InputEventMouseButton:
+		cursor = event.position
+		pointer_active = true
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			var region := hud.group_at(cursor)
+			if region >= 0:
+				firing = false
+				tap = false
+				if event.pressed:
+					if region == TrainingHud.GROUP_EDIT:
+						menu.weapon_groups()
+					else:
+						flight.range_state.select_group(region)
+				get_viewport().set_input_as_handled()
+				return
+			firing = event.pressed and cursor.y < hud.dash.position.y
+			tap = tap or firing
+		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			zoom = clampf(zoom * (1.4 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.4), 0.115, 1.0)
+			_layout()
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed:
 		return
 	match event.physical_keycode:
-		KEY_C:
+		KEY_B:
+			if not patrol or hud.expanded:
+				return
+			if menu.visible and menu.page == TrainingMenu.Page.GROUPS:
+				menu.back()
+			elif not menu.visible or menu.page == TrainingMenu.Page.PAUSE:
+				firing = false
+				tap = false
+				menu.weapon_groups()
+			else:
+				return
+		KEY_1, KEY_2:
+			if menu.visible or not patrol or hud.expanded:
+				return
+			flight.range_state.select_group(event.physical_keycode - KEY_1)
+		KEY_F:
 			if menu.visible:
 				return
-			flight.brake_to_stop()
+			flight.set_ship(menu.registry, TrainingFlight.FREIGHTER if patrol else TrainingFlight.PATROL)
+			pointer_active = false
+			zoom = 1.0
+			_options()
+		KEY_R, KEY_T:
+			if menu.visible or not patrol or hud.expanded:
+				return
+			if event.physical_keycode == KEY_R:
+				flight.range_state.reload()
+			else:
+				flight.range_state.place(flight.center, flight.heading)
+				pointer_active = false
 		KEY_ESCAPE:
+			firing = false
+			tap = false
 			if menu.visible:
 				menu.back()
 			else:
 				menu.pause()
 		KEY_TAB:
+			firing = false
+			tap = false
+			pointer_active = false
 			if menu.visible:
 				return
 			hud.expanded = not hud.expanded
@@ -115,7 +205,16 @@ func _physics_process(dt: float) -> void:
 	var controls := Vector2(
 		float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
-	flight.step(dt, controls, response)
+	flight.step(dt, controls, response, Input.is_physical_key_pressed(KEY_C))
+	if flight.ship_id == TrainingFlight.PATROL:
+		var mouse := _aiming_with_mouse()
+		var target := (cursor - hull.position) / _world_scale if mouse else Vector2.from_angle(flight.heading) * 112.0
+		var trigger := (mouse and (tap or firing)) or Input.is_physical_key_pressed(KEY_SPACE)
+		if Input.is_physical_key_pressed(KEY_SPACE):
+			target = Vector2.from_angle(flight.heading) * 112.0
+		field.aim = target
+		flight.range_state.step(dt, flight.center, flight.heading, target, trigger and not hud.expanded)
+		tap = false
 	exhaust.drive(dt, absf(flight.speed) / TrainingFlight.MAX_SPEED, flight.acceleration, flight.turn_rate / TrainingFlight.MAX_TURN)
 	_frame(dt)
 	if flight.lesson == TrainingFlight.Lesson.DONE:
@@ -132,13 +231,16 @@ func _frame(dt: float) -> void:
 	hud.sync(flight)
 	hull.visible = not hud.expanded
 	hull.rotation = flight.heading
-	var length_px := minf(size.x * 0.18, size.y * 0.285)
+	var patrol := flight.ship_id == TrainingFlight.PATROL
+	var length_px := minf(size.x * 0.18, size.y * 0.285) * (zoom if patrol else 1.0)
 	hull.scale = Vector2.ONE * length_px / hull.texture.get_width()
 	_world_scale = length_px / 100.0
 	# Translate world coordinates into a north-up screen, independently of HUD size.
 	var anchor := Vector2(size.x * 0.5, hud.dash.position.y * 0.5)
+	if patrol:
+		anchor -= Vector2.from_angle(flight.heading) * hud.dash.position.y * 0.157
 	var aim := Vector2.ZERO
-	if pointer_active and not hud.expanded:
+	if pointer_active and not hud.expanded and (not patrol or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
 		var pointer := get_local_mouse_position()
 		var displacement := pointer - size * 0.5
 		var radius := minf(size.x, size.y) * 0.1
@@ -163,6 +265,12 @@ func _frame(dt: float) -> void:
 	high.x = minf(high.x, size.x - edge - bounds.end.x)
 	hull.position = pos.clamp(low, high.max(low))
 	offset = anchor - hull.position
+	field.visible = patrol and not hud.expanded
+	field.position = hull.position
+	field.scale = Vector2.ONE * _world_scale
+	if patrol:
+		field.sync_trails()
+	_update_pointer()
 	queue_redraw()
 
 

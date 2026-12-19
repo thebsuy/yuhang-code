@@ -5,7 +5,8 @@ signal resumed
 signal replaced(flight: TrainingFlight)
 signal options_changed
 
-enum Page { PAUSE, SAVE, LOAD, OPTIONS, FINISHED, EXIT, OVERWRITE, REPLACE, SHIPS }
+enum Page { PAUSE, SAVE, LOAD, OPTIONS, FINISHED, EXIT, OVERWRITE, REPLACE, SHIPS, GROUPS }
+const GroupPanel := preload("res://views/tutorial/group_panel.gd")
 const CONFIG := "user://flight_settings.cfg"
 var config_path := CONFIG
 var options := ConfigFile.new()
@@ -17,6 +18,7 @@ var _box := VBoxContainer.new()
 var _hint: Label
 var _exit_target := ""
 var _slot := 0
+var _groups_from_pause := false
 
 
 func _ready() -> void:
@@ -81,10 +83,21 @@ func pause(message := "飞行已暂停    /    Esc 返回驾驶") -> void:
 	_open(Page.PAUSE, "系统暂停", message)
 	_button("保存游戏", slots.bind(true)).grab_focus()
 	_button("加载游戏", slots.bind(false))
+	if flight.ship_id == TrainingFlight.PATROL:
+		_button("武器编组     B", weapon_groups)
 	_button("退出至标题", confirm_exit.bind("title"))
 	_button("退出游戏", confirm_exit.bind("quit"))
 	_button("设置", settings)
 	_button("继续驾驶", resume)
+
+
+func weapon_groups() -> void:
+	_groups_from_pause = visible
+	_open(Page.GROUPS, "武器编组", "点击菱形分配炮座，点击组号选择当前组。每座炮只属于一组。")
+	var panel := GroupPanel.new(flight.range_state)
+	panel.applied.connect(back)
+	panel.cancelled.connect(back)
+	_box.add_child(panel)
 
 
 func resume() -> void:
@@ -133,7 +146,7 @@ func _leave() -> void:
 static func slot_text(slot: int, data: Dictionary, exists: bool) -> String:
 	if data.is_empty():
 		return "训练 %02d     %s" % [slot, "损坏或版本不兼容" if exists else "空存档"]
-	var ship := "运输舰" if data.ship == String(TrainingFlight.FREIGHTER) else "巡逻舰"
+	var ship := "运输舰" if data.ship == String(TrainingFlight.FREIGHTER) else TrainingFlight.PATROL_NAME + "·巡逻舰"
 	return "%02d    %s    %s    %03d U/s" % [slot, ship, str(data.time).substr(5,11), TrainingFlight.indicated_speed(data.speed)]
 
 
@@ -186,7 +199,7 @@ func _load_slot() -> void:
 
 func settings() -> void:
 	_open(Page.OPTIONS, "驾驶设置", "更改立即生效    /    Esc 返回")
-	var name_text := "运输舰" if flight.ship_id == TrainingFlight.FREIGHTER else "巡逻舰"
+	var name_text := "运输舰" if flight.ship_id == TrainingFlight.FREIGHTER else TrainingFlight.PATROL_NAME + "·巡逻舰"
 	_button("切换舰型     %s    %d°   %d U" % [name_text, flight.radar.arc_degrees, flight.radar.radius], _ships)
 	var fullscreen := CheckButton.new()
 	fullscreen.text = "全屏显示"
@@ -216,7 +229,7 @@ func _ships() -> void:
 	_open(Page.SHIPS, "选择训练舰型", "切换后保留当前航向、航速与训练进度。")
 	for ship: StringName in TrainingFlight.RADARS:
 		var radar := registry.get_definition(TrainingFlight.RADARS[ship]) as RadarDefinition
-		var name_text := "运输舰" if ship == TrainingFlight.FREIGHTER else "巡逻舰"
+		var name_text := "运输舰" if ship == TrainingFlight.FREIGHTER else TrainingFlight.PATROL_NAME + "·巡逻舰"
 		var label := "%s     %d°    %d U" % [name_text, radar.arc_degrees, radar.radius]
 		var choice := _button(label, _select_ship.bind(ship))
 		if ship == flight.ship_id:
@@ -260,6 +273,11 @@ func _set_option(value: float, key: String) -> void:
 
 func back() -> void:
 	match page:
+		Page.GROUPS:
+			if _groups_from_pause:
+				pause()
+			else:
+				resume()
 		Page.PAUSE: resume()
 		Page.FINISHED: pause()
 		Page.EXIT:
