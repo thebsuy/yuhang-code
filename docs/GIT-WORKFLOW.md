@@ -75,3 +75,8 @@ git reset --hard <提交号>      # 强行回到某个提交（会丢之后未�
 
 远端仓库已配置为 `origin`。首次推送会弹一次 GitHub 登录窗口，授权后凭据存进 Windows
 凭据管理器，之后 `git push` 不用再登录。
+
+## 十、仓库对象格式（2026-12-19 已处理）
+
+GitHub 上的 `yuhang-code` 仓库使用 SHA-256 对象格式，本机仓库与已配置的 `origin` 也已统一为 SHA-256，
+直接 `git push` 即可。远端原先的旧嵌套布局保存在 `backup/old-main-2026-12-14` 分支。
